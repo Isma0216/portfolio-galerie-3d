@@ -1,0 +1,6 @@
+node_modules
+dist
+*.local
+.DS_Store
+# fichiers de travail Blender
+*.blend1
