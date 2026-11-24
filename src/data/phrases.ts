@@ -1,0 +1,8 @@
+// Phrases des aliens qui parlent (prototype l. 827–832), par type de visiteur.
+export type TalkKind = 'visiteur' | 'basket' | 'power' | 'photo' | 'ouvrier';
+export const LINES: Record<TalkKind, string[]> = {
+ visiteur:['Le N° 01, ce sont des sites de vrais clients. Le club de boxe, c’est mon préféré.','Pointeo, au N° 02 : depuis que je l’utilise, plus personne ne perd mon curseur.','Il paraît que les tableaux bougent quand personne ne regarde.','Psst… on dit que la lune n’aime pas qu’on clique dessus cinq fois.','L’OVNI là-haut est un peu susceptible. Ne le touche pas trois fois.','Le mur du fond est en travaux… La prochaine œuvre, c’est peut-être ton projet.','Je viens de très loin pour voir cette galerie. Ça valait le voyage.','Ismaël cherche de nouveaux projets. Son numéro est au fond, sur l’affiche.','Un humain a tapé ↑↑↓↓←→←→BA ici, une fois. Il a dansé pendant douze secondes.','Il y a des objets accrochés aux murs qui ne sont pas des projets. Cherche bien, même une étoile.','Sketchbound est encore sous son drap. Moi aussi j’ai hâte.'],
+ basket:['Tu joues ? Moi je ne rate jamais. Enfin… presque.','Violet et or, les plus belles couleurs. Tu ne trouves pas ?','Ce maillot, je ne l’enlève jamais. Même pour dormir.'],
+ power:['Ma puissance ? Mon détecteur dit plus de 9 000.','Cette armure est très confortable. Et très brillante.','Je m’entraîne tous les jours. La galerie, c’est ma salle de repos.'],
+ photo:['Souris ! … Trop tard, c’est dans la boîte.','Je collectionne les photos de visiteurs. Tu es très photogénique.','Le flash est tout doux, promis.'],
+ ouvrier:['Chantier en cours, merci de patienter.','D’après le plan, la prochaine œuvre ira juste là.','On attend le client. Ce sera peut-être toi ?']};
