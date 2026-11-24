@@ -1,7 +1,7 @@
 // Scène 3D : construite par étapes derrière le rideau, avec la barre de progression (prototype l. 344–935).
 // L'ordre de construction est celui du prototype (même tirage aléatoire, même rendu).
 import * as T from 'three';
-import { coarse, reduce } from '../config';
+import { coarse, reduce, QUALITY } from '../config';
 import { ui } from '../core/state';
 import { setProgress, setReady, noGL } from '../ui/curtain';
 import { initSound } from '../audio/engine';
@@ -25,7 +25,9 @@ import { buildEggs } from './effects/eggs';
 import { buildTalkers } from './aliens/talk';
 import { makeFx } from './effects/fx';
 import { initNav, aim, moveCamera } from '../nav/navigation';
-import { perfFrame } from './perf';
+import { perfFrame, PERF } from './perf';
+import { loadManifest, loadModels } from './assets';
+import { mergeStatic, LightPool, AdaptiveDpr } from './optimize';
 
 export async function init(): Promise<void> {
   useLegacyLighting();
@@ -33,7 +35,7 @@ export async function init(): Promise<void> {
   try { renderer = new T.WebGLRenderer({ canvas: document.getElementById('scene') as HTMLCanvasElement, antialias: !coarse, powerPreference: 'high-performance' }); }
   catch { noGL(); return; }
   w.renderer = renderer;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.5 : 2));
+  renderer.setPixelRatio(QUALITY.maxDpr);
   renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
   const scene = w.scene = new T.Scene(); scene.background = new T.Color(0x0b0a08); scene.fog = new T.Fog(0x0b0a08, 11, 32);
   const cam = w.cam = new T.PerspectiveCamera(55, 1, .1, 200);
@@ -74,14 +76,26 @@ export async function init(): Promise<void> {
   initNav();
 
   await tick(); setProgress(.92);
-  await tick(); renderer.compile(scene, cam); await tick(); setProgress(.97);
+  // ?export : télécharge la scène de référence pour Blender (avant toute fusion)
+  if (new URLSearchParams(location.search).has('export')) await (await import('./export-reference')).exportReference(scene);
+  // étape 4 : modèles Blender (s'il y en a), sinon les objets du code restent
+  const manifest = await loadManifest();
+  const replaced = manifest ? await loadModels(renderer, scene, manifest, p => setProgress(.92 + p * .04)) : [];
+  if (replaced.length) console.info('[modèles] remplacés :', replaced.join(', '));
+  // étape 3 : fusion des objets fixes + réserve de lumières
+  const merged = QUALITY.optimize ? mergeStatic(scene) : { before: 0, after: 0 };
+  const pool = new LightPool(scene, QUALITY.pointLights, QUALITY.spotLights, !!manifest?.bakedLights && replaced.length > 0);
+  const dprCtl = new AdaptiveDpr(renderer, QUALITY.maxDpr, QUALITY.minDpr);
+  if (PERF) console.info('[perf] objets fixes', merged.before, '→', merged.after, '· lumières', pool.counts);
+  pool.update(cam, 1);
+  await tick(); await renderer.compileAsync(scene, cam); await tick(); setProgress(.97);
 
   let lt = 0;
   function loop(): void {
     requestAnimationFrame(loop);
     const t = elapsed(), dt = Math.min(.05, t - lt); lt = t; w.t = t; w.dt = dt; w.fr++;
     const fr = w.fr;
-    aim(); moveCamera();
+    aim(); moveCamera(); pool.update(cam, dt);
     // spots des tableaux : plus forts près du visiteur, au survol et quand la fiche est ouverte ; tableaux redessinés en alternance
     const picEvery = coarse ? 4 : 2;
     w.spots.forEach((s, i) => {
@@ -100,7 +114,7 @@ export async function init(): Promise<void> {
       updDust();
     }
     // rien n'est rendu derrière le rideau ni en mode simple
-    if (ui.entered && !ui.simpleOn) { fxUpdate(t, dt); renderer.render(scene, cam); perfFrame(performance.now()); }
+    if (ui.entered && !ui.simpleOn) { fxUpdate(t, dt); renderer.render(scene, cam); const now = performance.now(); if (QUALITY.optimize) dprCtl.frame(dt * 1000, now); perfFrame(now); }
   }
   renderer.render(scene, cam); await tick();
   loop();
