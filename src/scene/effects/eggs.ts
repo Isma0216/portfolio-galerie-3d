@@ -14,6 +14,7 @@ import { parts } from '../aliens/alien';
 import { talkers, say } from '../aliens/talk';
 import { aimRay, ray } from '../../nav/pick';
 import type { Bench } from '../bench';
+import { markDynamic } from '../optimize';
 
 let sky: Sky, bench: Bench;
 let shake = 0, moonClicks: number[] = [], ufoTaps: number[] = [], discoStarted = 0, nextPop = 0;
@@ -31,7 +32,7 @@ export function buildEggs(s: Sky, b: Bench): void {
   dgeo = new T.BufferGeometry(); dgeo.setAttribute('position', new T.BufferAttribute(da, 3));
   debris = new T.Points(dgeo, new T.PointsMaterial({ color: 0xffd08a, size: .5, transparent: true, opacity: 0, fog: false, depthWrite: false, blending: T.AdditiveBlending })); debris.frustumCulled = false; scene.add(debris);
   // discothèque
-  discoG = new T.Group(); discoG.visible = false; scene.add(discoG);
+  discoG = new T.Group(); discoG.visible = false; markDynamic(discoG); scene.add(discoG);
   neonP = new T.MeshBasicMaterial({ color: 0xff2ea6 }); neonG = new T.MeshBasicMaterial({ color: 0x39ff88 });
   [-1, 1].forEach(s2 => { for (let k = 0; k < 8; k++) { const m = new T.Mesh(new T.BoxGeometry(.05, .05, 5.6), (k + (s2 > 0 ? 1 : 0)) % 2 ? neonP : neonG); m.position.set(s2 * (W / 2 - .06), 3.95, Z0 - 3 - k * 6); discoG.add(m); const m2 = m.clone(); m2.position.y = .32; m2.material = (k + (s2 > 0 ? 0 : 1)) % 2 ? neonP : neonG; discoG.add(m2); } });
   [0xff2ea6, 0x39ff88, 0xff2ea6, 0x39ff88].forEach(c => { const bm = new T.Mesh(new T.ConeGeometry(.9, 5, 24, 1, true), new T.MeshBasicMaterial({ color: c, transparent: true, opacity: .13, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide })); bm.geometry.translate(0, -2.5, 0); discoG.add(bm); beams.push(bm); });

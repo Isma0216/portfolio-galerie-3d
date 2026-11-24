@@ -4,9 +4,13 @@ import { L, W, H, Z0 } from '../config';
 import { D } from '../data/fiches';
 import { w, type Pic } from './world';
 import { tex, canv, fitText, SERIF } from './textures';
+import { part } from './parts';
+
 
 type Painter = (g: CanvasRenderingContext2D, w: number, h: number, t: number) => void;
 export const NF = 6;
+/** matériau des zones cliquables : jamais dessiné, mais touché par le rayon de la souris */
+export const HIT_M = new T.MeshBasicMaterial({ visible: false });
 
 export function buildPaintings(): void {
   const { scene, gold } = w;
@@ -46,7 +50,7 @@ export function buildPaintings(): void {
     const r = g.createRadialGradient(wd / 2, h / 2, 40, wd / 2, h / 2, wd * .7); r.addColorStop(0, 'rgba(212,175,90,.08)'); r.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = r; g.fillRect(0, 0, wd, h);
     g.strokeStyle = '#d4af5a'; g.fillStyle = '#d4af5a'; g.lineWidth = 4; paint[i](g, wd, h, t); o.t.needsUpdate = true;
   };
-  SHOTS = ['media/impact-academie-92.jpg', 'media/acsc92.jpg', 'media/imserada.jpg'].map(src => { const im = new Image(); im.src = src; im.onload = () => { if (pics[0]) w.drawPic(0, 0); }; return im; });
+  SHOTS = ['media/impact-academie-92.webp', 'media/acsc92.webp', 'media/imserada.webp'].map(src => { const im = new Image(); im.src = src; im.onload = () => { if (pics[0]) w.drawPic(0, 0); }; return im; });
 
   D.slice(0, NF).forEach((d, i) => {
     const s = i % 2 ? 1 : -1, z = Z0 - 10 - i * 6.2, x = s * (W / 2 - .06); Fz.push({ x, z, s });
@@ -54,16 +58,16 @@ export function buildPaintings(): void {
     const grp = new T.Group(); grp.position.set(x, 1.85, z); grp.rotation.y = -s * Math.PI / 2;
     const fw = 2.3, fh = 1.72;
     const cm = new T.Mesh(new T.PlaneGeometry(fw, fh), new T.MeshStandardMaterial({ map: o.t, roughness: .8, emissive: 0xffffff, emissiveMap: o.t, emissiveIntensity: .12 })); cm.position.z = .04; grp.add(cm);
-    [[0, fh / 2 + .07, fw + .28, .14], [0, -fh / 2 - .07, fw + .28, .14], [fw / 2 + .07, 0, .14, fh], [-fw / 2 - .07, 0, .14, fh]].forEach(([a, b, c, e]) => { const m = new T.Mesh(new T.BoxGeometry(c, e, .12), gold); m.position.set(a, b, .06); grp.add(m); });
+    [[0, fh / 2 + .07, fw + .28, .14], [0, -fh / 2 - .07, fw + .28, .14], [fw / 2 + .07, 0, .14, fh], [-fw / 2 - .07, 0, .14, fh]].forEach(([a, b, c, e]) => { const m = new T.Mesh(new T.BoxGeometry(c, e, .12), gold); m.position.set(a, b, .06); grp.add(m); part('cadres', m); });
     const ct = tex((g, wd, h) => { g.fillStyle = '#ece3cf'; g.fillRect(0, 0, wd, h); g.strokeStyle = '#b89a55'; g.lineWidth = 4; g.strokeRect(6, 6, wd - 12, h - 12); g.fillStyle = '#7a5d24'; g.font = '600 46px ' + SERIF; g.fillText(d.num, 40, 82); g.fillStyle = '#16130f'; fitText(g, d.name, 40, 160, wd - 80, 76, '600', SERIF); }, 800, 260);
     const cart = new T.Mesh(new T.PlaneGeometry(.62, .2), new T.MeshStandardMaterial({ map: ct, roughness: .9 })); cart.position.set(fw / 2 + .55, -fh / 2 + .1, .03); grp.add(cart);
     scene.add(grp);
-    const hit = new T.Mesh(new T.PlaneGeometry(fw + .3, fh + .3), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); hit.position.z = .08; hit.userData.i = i; grp.add(hit); hits.push(hit);
+    const hit = new T.Mesh(new T.PlaneGeometry(fw + .3, fh + .3), HIT_M); hit.position.z = .08; hit.userData.i = i; grp.add(hit); hits.push(hit);
     const sp = new T.SpotLight(0xffd892, 0, 8, .55, .6, 1.4); sp.position.set(-s * .4, H - .15, z + .6); sp.target.position.set(x, 1.85, z); scene.add(sp, sp.target); spots.push(sp);
   });
 
   // mur du fond : œuvre N° 07 (contact)
   Fz.push({ x: 0, z: Z0 - L, s: 0, end: true });
-  { const hit = new T.Mesh(new T.PlaneGeometry(W, H), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); hit.position.set(0, H / 2, Z0 - L + .05); hit.userData.i = NF; scene.add(hit); hits.push(hit); }
+  { const hit = new T.Mesh(new T.PlaneGeometry(W, H), HIT_M); hit.position.set(0, H / 2, Z0 - L + .05); hit.userData.i = NF; scene.add(hit); hits.push(hit); }
 }
 import type { World } from './world';

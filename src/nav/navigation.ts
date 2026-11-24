@@ -14,6 +14,8 @@ import { FZ } from '../scene/fountain';
 import { pick } from './pick';
 import { egg } from '../scene/effects/eggs';
 
+/** test : ?pose=Z fige la caméra à la distance Z de l'entrée (comparaisons d'images) */
+const POSE = new URLSearchParams(location.search).get('pose');
 const YMAX = 1.25, UPV = new T.Vector3(0, 1, 0);
 const zMax = Z0 - 1.5, zOut = Z0 + 5.5;
 export const nav = {
@@ -45,6 +47,7 @@ export function aim(): void {
     const n = new T.Vector3(-f.s, 0, 0); wantPos.set(f.x, 1.85, f.z).addScaledVector(n, mob ? 3.2 : 2.7); wantTgt.set(f.x, 1.85, f.z); if (!mob) wantTgt.z += f.s * .9; else wantTgt.y -= .75; return;
   }
   if (!dragging && Math.abs(mom) > .002) { nav.walkWant = Math.min(zMax, Math.max(nav.zMin, nav.walkWant - mom * (1 - .5 * nav.focusW))); mom *= .92; }
+  if (POSE !== null) nav.walkZ = nav.walkWant = Z0 - +POSE;
   const prev = nav.walkZ; nav.walkZ += (nav.walkWant - nav.walkZ) * (reduce ? 1 : (mob ? .06 * (1 - .4 * nav.focusW) : .045 * (1 - .45 * nav.focusW))); w.bob += Math.abs(nav.walkZ - prev) * 3.2;
   // on contourne la fontaine
   const fd = (nav.walkZ - FZ) / 4.2, foff = Math.abs(fd) < 1 ? 1.4 * (1 - fd * fd) * (1 - fd * fd) : 0;
@@ -55,7 +58,7 @@ export function aim(): void {
   Fz.forEach(f => { if (f.end) return; const dz = nav.walkZ - f.z; const wt = Math.max(0, 1 - Math.abs(dz - 3.2) / 3.4); if (wt > best) { best = wt; bf = f; } });
   XF.forEach(f => { const dz = nav.walkZ - f.z; const wt = Math.max(0, 1 - Math.abs(dz - 3) / 3.2) * .62; if (wt > best) { best = wt; bf = f; } });
   if (bf) { const b = bf as { x: number; z: number }; const e = best * best * (3 - 2 * best) * .72 * Math.min(1, Math.max(0, (nav.walkZ - nav.zMin) / 3)) * Math.max(0, 1 - Math.abs(nav.yaw) / .25); wantTgt.lerp(vtmp.set(b.x, 1.85, b.z), e); }
-  nav.focusW += (best - nav.focusW) * .05;
+  nav.focusW += (best - nav.focusW) * (POSE !== null ? 1 : .05);
   if (mob && !dragging && performance.now() - lastLook > 2500 && Math.abs(nav.walkWant - nav.walkZ) > .05) nav.yawWant *= .985;
   if (mob) { nav.yaw += (nav.yawWant - nav.yaw) * .55; }
   else { nav.yaw += (nav.yawWant - nav.yaw) * .022; const v = wantTgt.clone().sub(wantPos); v.applyAxisAngle(UPV, nav.yaw); wantTgt.copy(wantPos).add(v); }
@@ -108,7 +111,7 @@ export function moveCamera(): void {
   const cam = w.cam, mob = ui.mob;
   if (!reduce && !ui.open) { const fw = nav.baseFov - 6 * nav.focusW; if (Math.abs(cam.fov - fw) > .05) { cam.fov += (fw - cam.fov) * .06; cam.updateProjectionMatrix(); } }
   vig.style.opacity = (ui.entered && !ui.open ? nav.focusW * .55 : 0).toFixed(2);
-  const k = reduce ? 1 : (mob && !ui.open ? .1 : .045), kt = reduce ? 1 : (mob && !ui.open ? .16 : .045);
+  const k = reduce || POSE !== null ? 1 : (mob && !ui.open ? .1 : .045), kt = reduce || POSE !== null ? 1 : (mob && !ui.open ? .16 : .045);
   w.camPos.lerp(nav.wantPos, k); nav.camTgt.lerp(nav.wantTgt, kt); cam.position.copy(w.camPos); cam.lookAt(nav.camTgt);
   if (mob && !ui.open && nav.yaw) cam.rotateOnWorldAxis(UPV, nav.yaw);
 }

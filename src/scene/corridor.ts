@@ -4,6 +4,8 @@ import { L, W, H, Z0 } from '../config';
 import { CONTACT } from '../data/contact';
 import { w } from './world';
 import { tex } from './textures';
+import { part } from './parts';
+
 
 export function buildCorridor(): { endW: T.Mesh } {
   const { scene, gold } = w;
@@ -25,11 +27,11 @@ export function buildCorridor(): { endW: T.Mesh } {
   wallT.wrapS = T.RepeatWrapping; wallT.repeat.set(L / 4, 1);
   const wallM = new T.MeshStandardMaterial({ map: wallT, bumpMap: wallT, bumpScale: .015, roughness: .82 });
   const floor = new T.Mesh(new T.PlaneGeometry(W, L), new T.MeshStandardMaterial({ color: 0x0d0c0a, roughness: .3, metalness: .45 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, Z0 - L / 2); scene.add(floor);
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, Z0 - L / 2); scene.add(floor); part('couloir', floor);
   [-1, 1].forEach(s => {
-    const m = new T.Mesh(new T.PlaneGeometry(L, H), wallM); m.rotation.y = -s * Math.PI / 2; m.position.set(s * W / 2, H / 2, Z0 - L / 2); scene.add(m);
-    [.06, .75, 3.7].forEach(y => { const r = new T.Mesh(new T.BoxGeometry(.04, y === .75 ? .05 : .03, L), gold); r.position.set(s * (W / 2 - .02), y, Z0 - L / 2); scene.add(r); });
-    const top = new T.Mesh(new T.BoxGeometry(.3, .12, L), gold); top.position.set(s * (W / 2 + .1), H, Z0 - L / 2); scene.add(top);
+    const m = new T.Mesh(new T.PlaneGeometry(L, H), wallM); m.rotation.y = -s * Math.PI / 2; m.position.set(s * W / 2, H / 2, Z0 - L / 2); scene.add(m); part('couloir', m);
+    [.06, .75, 3.7].forEach(y => { const r = new T.Mesh(new T.BoxGeometry(.04, y === .75 ? .05 : .03, L), gold); r.position.set(s * (W / 2 - .02), y, Z0 - L / 2); scene.add(r); part('couloir', r); });
+    const top = new T.Mesh(new T.BoxGeometry(.3, .12, L), gold); top.position.set(s * (W / 2 + .1), H, Z0 - L / 2); scene.add(top); part('couloir', top);
   });
 
   // tapis doré
@@ -61,12 +63,12 @@ export function buildCorridor(): { endW: T.Mesh } {
   }, 1600, 1100);
   const endW = new T.Mesh(new T.PlaneGeometry(W, H), new T.MeshStandardMaterial({ map: endT, roughness: .85 }));
   endW.position.set(0, H / 2, Z0 - L); scene.add(endW);
-  const endSp = new T.SpotLight(0xffd892, 2.5, 14, .6, .7, 1.3); endSp.position.set(0, H - .2, Z0 - L + 5); endSp.target = endW; scene.add(endSp);
+  const endSp = new T.SpotLight(0xffd892, 2.5, 14, .6, .7, 1.3); endSp.userData.baked = true; endSp.position.set(0, H - .2, Z0 - L + 5); endSp.target = endW; scene.add(endSp);
 
   // mur d'entrée + cadre doré
   const fs = new T.Shape(); fs.moveTo(-12, 0); fs.lineTo(12, 0); fs.lineTo(12, 9); fs.lineTo(-12, 9); fs.closePath();
   const op = new T.Path(); op.moveTo(-W / 2, 0); op.lineTo(-W / 2, H); op.lineTo(W / 2, H); op.lineTo(W / 2, 0); op.closePath(); fs.holes.push(op);
-  const front = new T.Mesh(new T.ShapeGeometry(fs), new T.MeshStandardMaterial({ color: 0x100e0b, roughness: .8, side: T.DoubleSide })); front.position.z = Z0; scene.add(front);
-  [[0, H + .12, W + .5, .24], [-W / 2 - .12, H / 2, .24, H], [W / 2 + .12, H / 2, .24, H]].forEach(([x, y, ww, hh]) => { const m = new T.Mesh(new T.BoxGeometry(ww, hh, .2), gold); m.position.set(x, y, Z0 + .05); scene.add(m); });
+  const front = new T.Mesh(new T.ShapeGeometry(fs), new T.MeshStandardMaterial({ color: 0x100e0b, roughness: .8, side: T.DoubleSide })); front.position.z = Z0; scene.add(front); part('couloir', front);
+  [[0, H + .12, W + .5, .24], [-W / 2 - .12, H / 2, .24, H], [W / 2 + .12, H / 2, .24, H]].forEach(([x, y, ww, hh]) => { const m = new T.Mesh(new T.BoxGeometry(ww, hh, .2), gold); m.position.set(x, y, Z0 + .05); scene.add(m); part('couloir', m); });
   return { endW };
 }

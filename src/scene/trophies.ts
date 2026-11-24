@@ -4,17 +4,22 @@ import { W, Z0 } from '../config';
 import { NMAIN } from '../data/fiches';
 import { w } from './world';
 import { tex, fitText, SERIF } from './textures';
+import { HIT_M } from './paintings';
+import { part } from './parts';
+
+
+const boardM = new T.MeshStandardMaterial({ color: 0x120d08, roughness: .85 });
 
 function trophy(s: number, dz: number, build: () => T.Object3D, label: string, idx: number): T.Object3D {
   const { scene, gold, glowT } = w;
   const z = Z0 - dz, x = s * (W / 2 - .02); const g = new T.Group(); g.position.set(x, 1.92, z); g.rotation.y = -s * Math.PI / 2; scene.add(g);
-  const board = new T.Mesh(new T.BoxGeometry(1.05, 1.55, .04), new T.MeshStandardMaterial({ color: 0x120d08, roughness: .85 })); board.position.z = .02; g.add(board);
-  [[0, .79, 1.11, .04], [0, -.79, 1.11, .04], [.54, 0, .04, 1.55], [-.54, 0, .04, 1.55]].forEach(([a, b, ww, hh]) => { const m = new T.Mesh(new T.BoxGeometry(ww, hh, .06), gold); m.position.set(a, b, .03); g.add(m); });
-  const o = build(); o.position.z = .1; g.add(o);
+  const board = new T.Mesh(new T.BoxGeometry(1.05, 1.55, .04), boardM); board.position.z = .02; g.add(board); part('trophees', board);
+  [[0, .79, 1.11, .04], [0, -.79, 1.11, .04], [.54, 0, .04, 1.55], [-.54, 0, .04, 1.55]].forEach(([a, b, ww, hh]) => { const m = new T.Mesh(new T.BoxGeometry(ww, hh, .06), gold); m.position.set(a, b, .03); g.add(m); part('trophees', m); });
+  const o = build(); o.position.z = .1; g.add(o); part('trophees', o);
   const lt = tex((c, wd, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#e2c275'); gr.addColorStop(1, '#b8913f'); c.fillStyle = gr; c.fillRect(0, 0, wd, h); c.strokeStyle = '#7a5d24'; c.lineWidth = 4; c.strokeRect(8, 8, wd - 16, h - 16); c.fillStyle = '#16130f'; c.textAlign = 'center'; fitText(c, label, wd / 2, h / 2 + 24, wd - 80, 64, '700', SERIF); }, 1024, 180);
   const pl = new T.Mesh(new T.PlaneGeometry(.72, .13), new T.MeshStandardMaterial({ map: lt, metalness: .5, roughness: .4 })); pl.position.set(0, -.95, .035); g.add(pl);
-  const hit = new T.Mesh(new T.PlaneGeometry(1.2, 1.9), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); hit.position.z = .15; hit.userData.i = idx; g.add(hit); w.hits.push(hit);
-  const sp = new T.SpotLight(0xffd892, 2.5, 5, .6, .6, 1.4); sp.position.set(x - s * .9, 3.6, z); sp.target.position.set(x, 1.8, z); scene.add(sp, sp.target);
+  const hit = new T.Mesh(new T.PlaneGeometry(1.2, 1.9), HIT_M); hit.position.z = .15; hit.userData.i = idx; g.add(hit); w.hits.push(hit);
+  const sp = new T.SpotLight(0xffd892, 2.5, 5, .6, .6, 1.4); sp.userData.baked = true; sp.position.set(x - s * .9, 3.6, z); sp.target.position.set(x, 1.8, z); scene.add(sp, sp.target);
   const glow = new T.Sprite(new T.SpriteMaterial({ map: glowT, color: 0xffd88a, transparent: true, opacity: .3, blending: T.AdditiveBlending, depthWrite: false })); glow.position.set(0, .1, .25); glow.scale.setScalar(1.9); g.add(glow);
   w.XF.push({ x, z, s, y: 1.92, obj: o, glow });
   return o;

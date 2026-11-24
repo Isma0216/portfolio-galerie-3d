@@ -3,14 +3,16 @@ import * as T from 'three';
 import { Z0, reduce } from '../config';
 import { w } from './world';
 import { tex } from './textures';
+import { part } from './parts';
+
 import { alien, parts } from './aliens/alien';
 
 export function buildBench() {
   const { scene, gold } = w;
   const zzz: T.Sprite[] = [];
   const bz = Z0 - 31.4, bx = -2.25; const wd = new T.MeshStandardMaterial({ color: 0x3a2616, roughness: .7 });
-  const seat = new T.Mesh(new T.BoxGeometry(.46, .07, 1.7), wd); seat.position.set(bx, .46, bz); scene.add(seat);
-  [[-.75], [.75]].forEach(([dz]) => { [-.17, .17].forEach(dx => { const l = new T.Mesh(new T.BoxGeometry(.05, .44, .05), gold); l.position.set(bx + dx, .22, bz + dz); scene.add(l); }); });
+  const seat = new T.Mesh(new T.BoxGeometry(.46, .07, 1.7), wd); seat.position.set(bx, .46, bz); scene.add(seat); part('banc', seat);
+  [[-.75], [.75]].forEach(([dz]) => { [-.17, .17].forEach(dx => { const l = new T.Mesh(new T.BoxGeometry(.05, .44, .05), gold); l.position.set(bx + dx, .22, bz + dz); scene.add(l); part('banc', l); }); });
   const a = alien(0x4f6a74); parts(a).shadow.visible = false; a.rotation.set(-Math.PI / 2, 0, 0); a.position.set(bx, .72, bz + .88);
   // yeux ouverts (grands ovales + pupilles) masqués, paupières visibles
   const eyes: T.Object3D[] = [];
