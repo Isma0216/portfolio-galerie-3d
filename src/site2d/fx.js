@@ -33,6 +33,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var Y = function (el) { return el.getBoundingClientRect().top + scrollY; };
     function P(x, y) { return Math.round(x) + ' ' + Math.round(y); }
     function build() {
+      // le fil ne doit pas compter dans la hauteur mesurée : sinon il garde l'ancienne hauteur de page
+      // (barre d'adresse mobile, rotation…) et laisse un vide en bas qu'on peut scroller
+      svg.style.height = '0px';
       var W = root.clientWidth, H = innerHeight, DH = root.scrollHeight;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + DH); svg.style.height = DH + 'px';
       var wrap = document.querySelector('main.wrap'), wr = wrap.getBoundingClientRect(), cs = getComputedStyle(wrap);
