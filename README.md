@@ -1,13 +1,24 @@
-# Portfolio « Galerie 3D » — Ismaël Zerouali
+# Portfolio — Ismaël Zerouali (site 2D + galerie 3D)
 
-Galerie d'art 3D noir et or : rideau, couloir de musée sous un ciel étoilé, une œuvre par projet, des aliens visiteurs.
-Vite 8 + TypeScript strict + Three.js r187.
+Deux sites réunis, avec un passage par rideau de théâtre entre les deux :
+
+| Adresse | Contenu | Code |
+|---|---|---|
+| `/` | site 2D (accueil : projets, services, à propos, contact) | `index.html`, `src/site2d/` |
+| `/projets/…` | études de cas du site 2D | `projets/*.html`, `src/site2d/case.ts` |
+| `/galerie/` | galerie d'art 3D noir et or | `galerie/index.html`, `src/` (hors `site2d/`) |
+
+- 2D → 3D : bouton doré « Site en 3D » dans le header fixe → le rideau descend, la galerie se charge et s'ouvre seule.
+- 3D → 2D : bouton « Site 2D » (en-tête de la galerie, et lien sur le rideau) → le rideau descend puis se lève sur le site 2D.
+- Code de la transition : `src/transition/rideau.ts` + `rideau.css` ; `public/early.js` pose le rideau avant le premier affichage.
+
+Vite 8 + TypeScript strict + Three.js r187 (partagé par les deux sites, téléchargé une seule fois), GSAP + Lenis (site 2D).
 
 ## Commandes (WSL Ubuntu)
 
 ```bash
 npm install          # installe les dépendances
-npm run dev          # serveur de développement : http://localhost:5173
+npm run dev          # serveur de développement : http://localhost:5173 (2D) et /galerie/ (3D)
 npm run build        # vérifie les types puis compile dans dist/
 npm run preview      # sert dist/ : http://localhost:4173
 npm run models -- blender/piece.glb   # compresse un modèle Blender → public/models/
@@ -24,7 +35,11 @@ Paramètres d'adresse utiles :
 
 | Je veux changer… | Fichier |
 |---|---|
-| Le texte d'une fiche, une vidéo, un lien | `src/data/fiches.ts` |
+| Le texte du site 2D (accueil) | `index.html` |
+| Une étude de cas du site 2D | `projets/*.html` |
+| Le style du site 2D | `src/site2d/site.css` |
+| Le bouton doré, le rideau de passage | `src/transition/rideau.css` / `rideau.ts` |
+| Le texte d'une fiche de la galerie, une vidéo, un lien | `src/data/fiches.ts` |
 | Le lien du CV (déposer le PDF dans `public/cv/`) | `src/data/site.ts` |
 | Les coordonnées du mur « En travaux » | `src/data/contact.ts` |
 | Les logos et écritures aux murs | `src/data/refs.ts` |

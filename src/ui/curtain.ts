@@ -2,6 +2,10 @@
 import { ui } from '../core/state';
 import { emit } from '../core/events';
 import { $ } from './dom';
+import { flag, ENTREE_AUTO_3D } from '../transition/rideau';
+
+/** arrivée depuis le site 2D (bouton « Site en 3D ») : la galerie s'ouvre toute seule dès qu'elle est prête */
+const autoEnter = flag(ENTREE_AUTO_3D);
 
 const enterBtn = $<HTMLButtonElement>('enterBtn'), bar = $('loadbar');
 const enterHooks: (() => void)[] = [];
@@ -23,6 +27,7 @@ export function setReady(): void {
   enterBtn.disabled = false;
   enterBtn.textContent = 'Entrer dans la galerie';
   setProgress(1);
+  if (autoEnter && !document.body.classList.contains('nogl')) setTimeout(enter, 350);
 }
 
 /** WebGL indisponible : on passe en mode « sans 3D » (menu + fiches) */
@@ -34,7 +39,7 @@ export function noGL(): void {
 
 export function initCurtain(): void {
   enterBtn.onclick = enter;
-  $('curtain').addEventListener('click', e => { if (e.target === enterBtn) return; enter(); });
+  $('curtain').addEventListener('click', e => { if (e.target === enterBtn || (e.target as Element).closest('[data-go2d]')) return; enter(); });
   addEventListener('wheel', e => { if (!ui.entered && e.deltaY < 0) enter(); }, { passive: true });
   addEventListener('keydown', e => { if (e.key === 'Enter' && !ui.entered) enter(); });
 }

@@ -1,4 +1,5 @@
-# Déploiement Netlify : site statique construit par Vite.
+# Déploiement Netlify : site statique multi-pages construit par Vite.
+#   /            site 2D (accueil)      /projets/…   études de cas      /galerie/    galerie 3D
 [build]
   command = "npm run build"
   publish = "dist"
@@ -15,6 +16,10 @@
 # Vidéos, images, logos : une semaine
 [[headers]]
   for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/site/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
 [[headers]]
@@ -41,3 +46,4 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), browsing-topics=()"
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cloud.umami.is; connect-src 'self' https://*.umami.is https://*.umami.dev; img-src 'self' data: blob:; media-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+

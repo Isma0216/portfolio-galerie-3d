@@ -50,7 +50,7 @@ export function buildPaintings(): void {
     const r = g.createRadialGradient(wd / 2, h / 2, 40, wd / 2, h / 2, wd * .7); r.addColorStop(0, 'rgba(212,175,90,.08)'); r.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = r; g.fillRect(0, 0, wd, h);
     g.strokeStyle = '#d4af5a'; g.fillStyle = '#d4af5a'; g.lineWidth = 4; paint[i](g, wd, h, t); o.t.needsUpdate = true;
   };
-  SHOTS = ['media/impact-academie-92.webp', 'media/acsc92.webp', 'media/imserada.webp'].map(src => { const im = new Image(); im.src = src; im.onload = () => { if (pics[0]) w.drawPic(0, 0); }; return im; });
+  SHOTS = ['/media/impact-academie-92.webp', '/media/acsc92.webp', '/media/imserada.webp'].map(src => { const im = new Image(); im.src = src; im.onload = () => { if (pics[0]) w.drawPic(0, 0); }; return im; });
 
   D.slice(0, NF).forEach((d, i) => {
     const s = i % 2 ? 1 : -1, z = Z0 - 10 - i * 6.2, x = s * (W / 2 - .06); Fz.push({ x, z, s });

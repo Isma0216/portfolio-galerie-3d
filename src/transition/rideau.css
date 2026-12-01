@@ -1,0 +1,29 @@
+/* Rideau de passage 2D ↔ 3D : même drapé que le rideau de la galerie (folds, lambrequin, frange dorée).
+   Dessiné en pseudo-élément sur <html> : il peut couvrir la page dès le premier affichage, avant même le <body>. */
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+
+html.iz-rideau::after{
+  content:attr(data-rideau-texte);
+  position:fixed;inset:0;z-index:2147483000;
+  display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;
+  font:italic 600 clamp(2.4rem,7vw,5.4rem)/1.05 'Cormorant Garamond Variable','Cormorant Garamond',Georgia,serif;
+  color:#e2c275;text-shadow:0 2px 22px rgba(0,0,0,.65);
+  background:
+    radial-gradient(circle at 16px 0,#d4af5a 12px,transparent 13px) 0 100%/32px 28px repeat-x,
+    linear-gradient(#d4af5a,#d4af5a) 0 calc(100% - 28px)/100% 7px no-repeat,
+    linear-gradient(#d4af5a,#d4af5a) 0 44px/100% 3px no-repeat,
+    linear-gradient(#0f0c09,#2b2119) 0 0/100% 44px no-repeat,
+    linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,0,.55)),
+    repeating-linear-gradient(90deg,#17120e 0,#2b2119 18px,#3a2d21 26px,#2b2119 34px,#17120e 52px,#0f0c09 64px),
+    #17120e;
+  transform:translateY(-106%);
+  transition:transform 1.05s cubic-bezier(.7,0,.2,1);
+  pointer-events:none;will-change:transform;
+}
+html.iz-rideau-bas::after{transform:none;pointer-events:auto;cursor:progress}
+/* le nom n'apparaît qu'une fois la police Cormorant prête (pas de police de secours visible) */
+html.iz-rideau:not(.iz-rideau-police)::after{color:transparent;text-shadow:none}
+@media (prefers-reduced-motion:reduce){
+  html.iz-rideau::after{transform:none;opacity:0;transition:opacity .35s}
+  html.iz-rideau-bas::after{opacity:1}
+}
