@@ -41,7 +41,7 @@ export const PROFIL = {
     { quand: 'Mai — juil. 2026', titre: 'Bénévolat · deux associations de Châtillon', detail: 'Châtillon Boxing Club et Impact Académie 92' },
     { quand: 'Janv. — févr. 2026', titre: 'Stage · C-SRD', detail: 'Site imserada.fr, de l’intégration à la mise en production' },
     { quand: 'Juin — juil. 2025', titre: 'Stage · Studio Mistigri', detail: 'Application web, corrections de bugs' },
-    { quand: '2023 — 2026', titre: 'BTS SIO · option SLAM', detail: 'Lycée Paul Lapie, Courbevoie' },
+    { quand: '2024 — 2026', titre: 'BTS SIO · option SLAM', detail: 'Lycée Paul Lapie, Courbevoie' },
   ] satisfies Etape[],
   outils: ['Angular', 'NestJS', 'Node.js', 'TypeScript', 'JavaScript', 'HTML · CSS', 'PHP', 'Python', 'MySQL', 'Docker', 'Git', 'Linux', 'Make', 'Notion', 'Playwright', 'Figma', 'Three.js', 'SEO'],
   langues: [['Français', 'langue maternelle'], ['Anglais', 'professionnel'], ['Arabe', 'notions']] as [string, string][],
