@@ -1,6 +1,4 @@
 // Site 2D — page d'accueil (/). Remplace les <script> de l'ancien index.html.
-import './fonts.css';
-import './site.css';
 import './globals';
 import './main.js';
 import './fx.js';

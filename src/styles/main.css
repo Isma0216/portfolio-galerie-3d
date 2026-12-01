@@ -1,5 +1,5 @@
 /* Styles de la galerie (prototype index.html l. 20–151, inchangés).
-   Au build, ce fichier est injecté directement dans index.html (plugin inline-css de vite.config.ts) :
+   Chargé par galerie/index.html ; au build, injecté directement dans la page (plugin inline-css de vite.config.ts) :
    aucune requête bloquante, le rideau s'affiche immédiatement. */
 @import '@fontsource-variable/inter/wght.css';
 @import '@fontsource-variable/cormorant-garamond/wght.css';

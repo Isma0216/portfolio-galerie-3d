@@ -2,7 +2,6 @@
    - 2D → 3D : le rideau descend sur le site 2D, puis la galerie s'ouvre toute seule une fois chargée.
    - 3D → 2D : le rideau descend sur la galerie, puis se relève sur le site 2D.
    Les drapeaux passent par sessionStorage (rien n'est envoyé ni conservé après la fermeture de l'onglet). */
-import './rideau.css';
 import { track } from '../analytics/umami';
 
 /** lu par public/early.js (site 2D) : lever le rideau à l'arrivée */

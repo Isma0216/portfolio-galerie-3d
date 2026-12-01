@@ -1,5 +1,4 @@
 // Point d'entrée léger : interface + rideau tout de suite, la 3D est chargée ensuite (prototype l. 326–342).
-import './styles/main.css';
 import { SITE } from './data/site';
 import { initCurtain, setProgress, noGL } from './ui/curtain';
 import { initPanel } from './ui/panel';

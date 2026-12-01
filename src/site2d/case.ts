@@ -1,6 +1,4 @@
 // Site 2D — pages « étude de cas » (/projets/…).
-import './fonts.css';
-import './site.css';
 import './globals';
 import './case.js';
 import './shader-images.js';
