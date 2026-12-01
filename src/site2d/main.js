@@ -76,7 +76,7 @@
 
   // couleur d'accent = projet au centre de l'écran, sinon or (un seul mécanisme, vertical ou horizontal)
   (function(){
-    const root=document.documentElement, GOLD='#D4A44C';
+    const root=document.documentElement, GOLD='#D4AF5A';
     const projects=[...document.querySelectorAll('.project')], works=document.querySelector('.works');
     let cur=null, until=0, running=false;
     function pick(){

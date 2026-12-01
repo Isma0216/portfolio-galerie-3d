@@ -1,5 +1,4 @@
-/* Polices du site 2D, hébergées sur le site (plus de requête vers Google Fonts) */
-@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+/* Polices du site 2D = celles de la galerie 3D, hébergées sur le site (pas de Google Fonts) */
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 @import '@fontsource-variable/inter/wght.css';
-@import '@fontsource/space-mono/400.css';
-@import '@fontsource/space-mono/700.css';

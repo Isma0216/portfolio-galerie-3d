@@ -23,6 +23,7 @@
 <!-- CSS chargé par le HTML : présent dès le premier affichage (au build, il est injecté directement dans la page) -->
 <link rel="stylesheet" href="/src/site2d/fonts.css">
 <link rel="stylesheet" href="/src/site2d/site.css">
+<link rel="stylesheet" href="/src/site2d/galerie-theme.css">
 <link rel="stylesheet" href="/src/transition/rideau.css">
 <script type="module" src="/src/site2d/home.ts"></script>
 </head>
@@ -33,7 +34,8 @@
 <nav id="nav">
   <a class="brand" href="#top"><span class="dot"></span><b>IZ</b></a>
   <div class="nav-links">
-    <a href="#works">Projets</a>
+    <a href="#works">Commandes</a>
+    <a href="#creations">Créations</a>
     <a href="#services">Services</a>
     <a href="#about">À propos</a>
     <a href="#contact">Contact</a>
@@ -45,7 +47,7 @@
 
   <!-- HERO -->
   <section class="hero">
-    <span class="eyebrow hero-eyebrow rise d1">Ismaël Zerouali — Développeur web · Ingénierie du web à l'ESGI</span>
+    <span class="eyebrow hero-eyebrow rise d1">Ismaël Zerouali — Développeur web full-stack · Châtillon (92)</span>
     <h1 class="hero-h">
       Je conçois des sites web <span class="slot" id="slot" aria-hidden="true"><span class="on">sur-mesure,</span><span>rapides,</span><span>sécurisés,</span><span>uniques,</span></span><span class="sr-only">sur-mesure,</span> de la première maquette à la <em>mise en ligne</em>.
     </h1>
@@ -61,14 +63,14 @@
   <!-- WORKS -->
   <section class="works" id="works">
     <div class="sec-head" data-reveal>
-      <h2>Sélection de projets</h2>
-      <span class="count">03 sites livrés</span>
+      <h2>Les <em>commandes</em></h2>
+      <span class="count">N° 01 · 03 sites livrés</span>
     </div>
 
     <!-- 01 IMPACT -->
-    <article data-page-src="/site/pages/impact.webp" class="project" style="--accent:var(--impact)" data-accent="#34B27B">
+    <article data-page-src="/site/pages/impact.webp" class="project" style="--accent:var(--impact)" data-accent="#D4AF5A">
       <div class="p-info" data-reveal>
-        <div class="p-index"><span class="bar"></span>01 · <span class="p-type">Association sportive &amp; humanitaire</span></div>
+        <div class="p-index"><span class="bar"></span>N° 01 <span class="p-type">Association sportive &amp; humanitaire</span></div>
         <h3 style="view-transition-name:t-impact">Impact Académie 92</h3>
         <p class="desc">
           Site vitrine mono-page pour une association de Châtillon : présentation des
@@ -93,9 +95,9 @@
     </article>
 
     <!-- 02 CHÂTILLON BOXING -->
-    <article data-page-src="/site/pages/boxing.webp" class="project" style="--accent:var(--boxing)" data-accent="#E5484D">
+    <article data-page-src="/site/pages/boxing.webp" class="project" style="--accent:var(--boxing)" data-accent="#C9963F">
       <div class="p-info" data-reveal>
-        <div class="p-index"><span class="bar"></span>02 · <span class="p-type">Club de boxe &amp; sports de combat</span></div>
+        <div class="p-index"><span class="bar"></span>N° 02 <span class="p-type">Club de boxe &amp; sports de combat</span></div>
         <h3 style="view-transition-name:t-boxing">Châtillon Boxing Club</h3>
         <p class="desc">
           Refonte complète du site du club (ACSC92) sur un thème « arène » : métaphore
@@ -121,9 +123,9 @@
     </article>
 
     <!-- 03 IMSERADA -->
-    <article data-page-src="/site/pages/imserada.webp" class="project" style="--accent:var(--imserada)" data-accent="#5B8BD0">
+    <article data-page-src="/site/pages/imserada.webp" class="project" style="--accent:var(--imserada)" data-accent="#E2C275">
       <div class="p-info" data-reveal>
-        <div class="p-index"><span class="bar"></span>03 · <span class="p-type">Cabinet d'intelligence économique</span></div>
+        <div class="p-index"><span class="bar"></span>N° 03 <span class="p-type">Cabinet d'intelligence économique</span></div>
         <h3 style="view-transition-name:t-imserada">Imserada</h3>
         <p class="desc">
           Site vitrine 5 pages pour un cabinet de sécurisation d'opérations à haut risque
@@ -146,6 +148,48 @@
         </div>
       </a>
     </article>
+  </section>
+
+
+  <!-- CRÉATIONS : les autres œuvres de la galerie 3D (N° 02 à 05) -->
+  <section class="creations" id="creations">
+    <div class="sec-head" data-reveal>
+      <h2>Mes <em>créations</em></h2>
+      <span class="count">N° 02 — 05 · Applications &amp; projets</span>
+    </div>
+    <div class="oeuvres">
+      <article class="oeuvre" data-reveal>
+        <div class="cadre"><video muted loop playsinline preload="none" poster="/media/pointeo.webp" aria-label="Démo vidéo de Pointeo"><source src="/media/pointeo.mp4" type="video/mp4"></video></div>
+        <div class="cartel"><b>N° 02</b><strong>Pointeo</strong></div>
+        <span class="sous">Application Windows</span>
+        <p>Met le curseur en valeur pendant vos démos et vos cours : effets de clic, anneau qui suit la souris, dessin à l'écran, raccourcis clavier. Version gratuite complète, sans filigrane, et une version Pro en achat unique.</p>
+        <div class="tags"><span>Windows</span><span>Effets de clic</span><span>Dessin à l'écran</span></div>
+        <div class="liens"><a class="visit" href="https://github.com/Isma0216/Pointeo-releases" target="_blank" rel="noopener">Télécharger <span class="arw">↗</span></a></div>
+      </article>
+      <article class="oeuvre" data-reveal>
+        <div class="cadre"><video muted loop playsinline preload="none" poster="/media/stages-comptes-rendus.webp" aria-label="Démo vidéo de l'application de gestion de stages"><source src="/media/stages.mp4" type="video/mp4"></video></div>
+        <div class="cartel"><b>N° 03</b><strong>Gestion de stages</strong></div>
+        <span class="sous">Application web</span>
+        <p>Les élèves déposent leurs comptes rendus, les professeurs les suivent et les commentent, l'administrateur gère les comptes. Connexion selon le rôle, recherche, filtres et statut « vu / non vu ».</p>
+        <div class="tags"><span>PHP</span><span>MySQL</span><span>HTML · CSS</span><span>3 rôles</span></div>
+        <div class="liens"><a class="visit" href="https://github.com/Isma0216/Application-Web-Gestion-De-Stages" target="_blank" rel="noopener">Voir le code <span class="arw">↗</span></a></div>
+      </article>
+      <article class="oeuvre" data-reveal>
+        <div class="cadre"><div class="voile"><i>Œuvre en cours</i><span>DÉVOILEMENT PROCHAIN</span></div></div>
+        <div class="cartel"><b>N° 04</b><strong>Sketchbound</strong></div>
+        <span class="sous">Jeu vidéo</span>
+        <p>Un jeu de plateforme de précision où l'on dessine son propre personnage. Une démo jouable arrivera ici, directement dans le navigateur.</p>
+        <div class="tags"><span>Phaser</span><span>TypeScript</span><span>Support manette</span></div>
+      </article>
+      <article class="oeuvre" data-reveal>
+        <div class="cadre"><img src="/media/galerie.webp" alt="La galerie 3D : couloir, fontaine et aliens visiteurs" loading="lazy"></div>
+        <div class="cartel"><b>N° 05</b><strong>La galerie 3D</strong></div>
+        <span class="sous">Ce portfolio, en 3D</span>
+        <p>Un musée à visiter, sur ordinateur comme sur téléphone : tableaux animés, aliens visiteurs, ciel étoilé, secrets à trouver. Le rideau s'affiche tout de suite pendant que la 3D se charge.</p>
+        <div class="tags"><span>Three.js</span><span>WebGL</span><span>TypeScript</span><span>Vite</span></div>
+        <div class="liens"><a class="visit" href="/galerie/" data-go3d>Visiter la galerie <span class="arw">→</span></a></div>
+      </article>
+    </div>
   </section>
 
   <!-- SERVICES -->
@@ -195,7 +239,7 @@
         </p>
         <p>
           Je suis en 3<sup>e</sup> année d'ingénierie du web à l'ESGI, en alternance comme
-          développeur web chez Mistigri. En parallèle, je gère ma micro-entreprise :
+          développeur web au Studio Mistigri. En parallèle, je gère ma micro-entreprise :
           prospection, cadrage, conception et mise en ligne de sites pour artisans et TPE
           d'Île-de-France.
         </p>
@@ -207,15 +251,17 @@
       <aside class="about-side" data-reveal>
         <h4>Compétences</h4>
         <div class="skills">
-          <span>HTML / CSS</span><span>JavaScript</span><span>Responsive</span>
-          <span>Angular</span><span>NestJS</span><span>Git</span><span>Docker</span>
-          <span>MySQL</span><span>Python</span><span>SEO</span><span>Cybersécurité</span>
+          <span>Angular</span><span>HTML · CSS · JS</span><span>NestJS</span><span>Node.js</span>
+          <span>PHP</span><span>Python</span><span>MySQL</span><span>Docker</span><span>Git</span>
+          <span>Linux</span><span>Playwright</span><span>Figma</span><span>Three.js</span><span>SEO</span>
         </div>
         <h4>Parcours</h4>
         <ul class="path">
-          <li><span class="yr">Aujourd'hui</span><span class="ti">3<sup>e</sup> année · Ingénierie du web</span><span class="de">ESGI · en alternance</span></li>
-          <li><span class="yr">Aujourd'hui</span><span class="ti">Développeur web en alternance</span><span class="de">Mistigri</span></li>
+          <li><span class="yr">Aujourd'hui · en cours</span><span class="ti">Alternance · Studio Mistigri</span><span class="de">Développeur web</span></li>
+          <li><span class="yr">2026 — aujourd'hui</span><span class="ti">ESGI · Ingénierie du web</span><span class="de">3<sup>e</sup> année, en alternance</span></li>
           <li><span class="yr">En continu</span><span class="ti">Micro-entreprise · Création de sites</span><span class="de">Artisans, associations &amp; TPE d'Île-de-France</span></li>
+          <li><span class="yr">Stage</span><span class="ti">Mistigri SARL</span><span class="de">Développement web</span></li>
+          <li><span class="yr">Stage</span><span class="ti">C-SRD</span><span class="de">Livraison du site imserada.fr</span></li>
           <li><span class="yr">2024 — 2026</span><span class="ti">BTS SIO · option SLAM</span><span class="de">Lycée Paul Lapie, Courbevoie</span></li>
         </ul>
       </aside>
@@ -232,14 +278,15 @@
       <span class="eyebrow" style="justify-content:center">Une idée · un projet · un site</span>
       <h2 style="margin-top:1.4rem">Travaillons <em>ensemble</em></h2>
       <p>
-        Un site à créer ou à refondre ? Parlons de votre projet :
-        écrivez-moi, je réponds vite.
+        Un site pour votre commerce ou votre association, ou une offre
+        d'alternance : écrivez-moi ou appelez-moi, je réponds vite.
       </p>
       <div class="mail-row">
         <a class="mail" href="mailto:ismael.zerouali06@gmail.com">ismael.zerouali06@gmail.com</a>
         <button class="copy-mail" type="button" data-mail="ismael.zerouali06@gmail.com">Copier</button>
         <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
       </div>
+      <div class="tel-row"><a class="tel" href="tel:+33641881427">06 41 88 14 27</a></div>
       <div class="socials">
         <a href="https://www.linkedin.com/in/isma%C3%ABl-zerouali-2b8475330/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="https://github.com/Isma0216" target="_blank" rel="noopener">GitHub ↗</a>

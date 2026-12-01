@@ -1,0 +1,102 @@
+/* ============================================================
+   Thème « galerie » du site 2D : même identité que la galerie 3D
+   (noir / or / ivoire, Cormorant Garamond + Inter, cadres dorés, cartels).
+   Chargé après site.css : la mise en page et les animations d'origine ne changent pas,
+   seule l'apparence est reprise ici. Pour revenir à l'ancien style, retirer ce fichier des pages.
+   ============================================================ */
+
+/* ---------- texte courant : gris chaud au lieu du gris bleuté ---------- */
+.hero-thesis,.project p.desc,.about-body p,.contact p,.svc p,.case-body p,.oeuvre p{color:#C2B9A7}
+.case-intro,.case-list li{color:#D3CBBB}
+
+/* ---------- petits libellés : Inter en capitales espacées (comme « EXPOSITION PERMANENTE ») ---------- */
+.eyebrow,.nav-links,.hero-foot,.sec-head .count,.p-type,.visit,.socials,footer,.h-progress,
+.case-meta dt,figcaption,.cn-label,.copy-mail,.go3d{font-family:var(--font-mono);font-weight:500}
+.eyebrow{letter-spacing:.26em;color:#B89A55}
+.eyebrow::before{background:var(--gold)}
+
+/* ---------- titres : Cormorant, italique doré pour les mots mis en valeur ---------- */
+.hero-h{font-weight:500;font-size:clamp(2.7rem,7.4vw,6rem);line-height:1;letter-spacing:-.012em}
+@media(min-width:861px){html.webgl .hero-h{font-size:clamp(2.6rem,5.2vw,5rem)}}
+.hero-h em,.about-lead em{font-style:italic;color:var(--gold)}
+.slot>span{font-style:italic}
+.sec-head h2{font-weight:500;font-size:clamp(2rem,3.8vw,3.1rem);letter-spacing:-.005em}
+.sec-head h2 em{font-style:italic;color:var(--gold)}
+.project h3{font-weight:600;text-transform:none;font-size:clamp(2.6rem,5.2vw,4.2rem);letter-spacing:-.01em;line-height:.98}
+.about-lead{font-weight:500;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.22}
+.svc h3{font-weight:600;font-size:1.9rem}
+.svc-cta p{font-size:clamp(1.5rem,2.4vw,2rem)}
+.contact h2{font-weight:500;text-transform:none;font-size:clamp(3rem,8vw,6.4rem);letter-spacing:-.01em}
+.contact h2 em{font-style:italic;color:var(--gold);-webkit-text-stroke:0}
+.mail{font-weight:600;font-style:italic;font-size:clamp(1.5rem,3.4vw,2.3rem)}
+.fallback .fw{text-transform:none;font-weight:600;font-style:italic;font-size:clamp(1.6rem,3.8vw,2.4rem)}
+.bn-line{font-weight:500;font-style:italic;text-transform:none;letter-spacing:-.02em;font-size:12.5vw}
+.case-title{font-weight:600;text-transform:none;letter-spacing:-.01em;font-size:clamp(3rem,9vw,7.2rem)}
+.case-body h2{font-weight:600;font-size:clamp(1.8rem,3vw,2.5rem)}
+.case-result p{font-weight:500;font-style:italic;font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.cn-title{font-weight:600;text-transform:none;font-style:italic;letter-spacing:-.01em}
+
+/* ---------- cartel ivoire pour le numéro de chaque projet (comme sous les tableaux) ---------- */
+.p-index{width:fit-content;background:#ECE3CF;color:#7A5D24;padding:.42rem .8rem;gap:.6rem;
+  font-family:var(--font-display);font-size:1.02rem;font-weight:600;letter-spacing:.02em;
+  box-shadow:inset 0 0 0 1px #B89A55,0 8px 22px -12px rgba(0,0,0,.8)}
+.p-index .bar{display:none}
+.p-index .p-type{font-family:var(--font-mono);color:#5b4a2c;font-size:.64rem;letter-spacing:.14em}
+
+/* ---------- cadres dorés (aperçus des sites, images) ---------- */
+.plate,.case-figure img,.cg-item img{border-radius:0}
+.plate{border:1px solid rgba(212,175,90,.55);
+  box-shadow:0 0 0 7px #120F0B,0 0 0 8px rgba(212,175,90,.7),0 40px 80px -36px rgba(0,0,0,.9)}
+.case-figure img,.cg-item img{box-shadow:0 0 0 7px #120F0B,0 0 0 8px rgba(212,175,90,.6),0 40px 80px -40px rgba(0,0,0,.85)}
+.plate .chrome{background:rgba(11,10,8,.72);border-bottom-color:rgba(212,175,90,.22)}
+.plate .go,html.gl-on .plate .cta3d{border-radius:2px}
+
+/* ---------- boutons, puces, cartes : angles nets et bordures dorées discrètes ---------- */
+.tags span,.skills span,.svc li,.copy-mail{border-radius:2px;border-color:#3d3529}
+.svc-in{border-radius:4px;border-color:#2e2820;background:linear-gradient(160deg,rgba(212,175,90,.05),rgba(255,255,255,.006))}
+.visit .arw{border-radius:2px}
+.cn-arrow{border-radius:2px}
+.path li::before{border-radius:0;transform:rotate(45deg)}
+.path li:not(:first-child)::before{background:var(--ink-3);border-color:#6E665A}
+
+/* ---------- en-tête ---------- */
+nav.scrolled,html.gl-on nav.scrolled{background:rgba(11,10,8,.9);border-bottom-color:rgba(212,175,90,.16)}
+.brand b{font-family:var(--font-display);font-style:italic;font-size:1.25rem;letter-spacing:.04em;color:var(--gold)}
+
+/* ---------- séparateur de section : petit losange doré (comme sur le tapis de la galerie) ---------- */
+.sec-head{border-bottom-color:rgba(212,175,90,.22);position:relative}
+.sec-head::after{content:"";position:absolute;left:0;bottom:-4px;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+
+/* ---------- section « Créations » : œuvres encadrées avec cartel ---------- */
+.creations{padding:clamp(5rem,12vh,9rem) 0}
+.oeuvres{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(2.4rem,5vw,4.5rem) clamp(1.6rem,4vw,3.5rem)}
+.oeuvre{display:flex;flex-direction:column}
+.oeuvre .cadre{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--ink-2);
+  border:1px solid rgba(212,175,90,.55);box-shadow:0 0 0 7px #120F0B,0 0 0 8px rgba(212,175,90,.7),0 40px 80px -40px rgba(0,0,0,.9);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.oeuvre:hover .cadre{transform:translateY(-6px)}
+.oeuvre .cadre img,.oeuvre .cadre video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.oeuvre .voile{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:.5rem;
+  background:repeating-linear-gradient(60deg,rgba(212,175,90,.12) 0 2px,transparent 2px 22px),#17140f}
+.oeuvre .voile i{font-family:var(--font-display);font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--gold)}
+.oeuvre .voile span{font-size:.66rem;letter-spacing:.24em;color:var(--muted)}
+.oeuvre .cartel{align-self:flex-start;margin-top:1.6rem;background:#ECE3CF;color:#16130F;padding:.55rem .9rem .5rem;
+  box-shadow:inset 0 0 0 1px #B89A55,0 10px 24px -14px rgba(0,0,0,.9)}
+.oeuvre .cartel b{display:block;font-family:var(--font-display);font-size:.95rem;color:#7A5D24;font-weight:600}
+.oeuvre .cartel strong{font-family:var(--font-display);font-size:1.55rem;font-weight:600;line-height:1.05}
+.oeuvre .sous{margin-top:.9rem;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#B89A55}
+.oeuvre p{margin-top:.6rem;max-width:48ch}
+.oeuvre .tags{margin:1rem 0 1.2rem}
+.oeuvre .liens{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:auto}
+.oeuvre .visit{--accent:var(--gold)}
+@media(max-width:860px){.oeuvres{grid-template-columns:1fr}}
+
+/* ---------- contact : téléphone ---------- */
+.tel-row{margin-top:1.4rem;display:flex;justify-content:center}
+.tel{font-family:var(--font-display);font-style:italic;font-weight:600;font-size:clamp(1.3rem,2.8vw,1.9rem);color:var(--paper);
+  border-bottom:1px solid rgba(212,175,90,.5);padding:.3rem 0;transition:color .3s}
+.tel:hover,.tel:focus-visible{color:var(--gold)}
+
+/* ---------- divers ---------- */
+::selection{background:var(--gold);color:var(--ink)}
+.p-note{color:#857c6d}

@@ -252,7 +252,7 @@ async function main() {
 
   for (const [idx, article] of [...document.querySelectorAll('.project')].entries()) {
     const el = article.querySelector('.plate'); if (!el) continue;
-    const accent = new THREE.Color(article.dataset.accent || '#D4A44C');
+    const accent = new THREE.Color(article.dataset.accent || '#D4AF5A');
     const scene = new THREE.Scene(); scene.environment = env; scene.environmentIntensity = 0.65;
     const camera = new THREE.PerspectiveCamera(27, 1, 0.1, 100);
     camera.position.set(0, 2.35, 6.8); camera.lookAt(0, 0.8, -0.1);
