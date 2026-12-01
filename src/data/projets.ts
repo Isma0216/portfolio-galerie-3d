@@ -73,7 +73,7 @@ export const CREATIONS: Creation[] = [
     description: 'Connexion selon le rôle : l’administrateur gère les comptes, le professeur suit ses élèves et commente leurs comptes rendus, l’élève rédige et modifie les siens. Tableau de bord avec statistiques, recherche, filtres et statut « vu / non vu », interface noir et or pensée aussi pour mobile.',
     tags: ['PHP', 'MySQL', 'HTML · CSS', '3 rôles', 'Responsive'],
     lien: { label: 'Voir le code sur GitHub', href: 'https://github.com/Isma0216/Application-Web-Gestion-De-Stages' },
-    video: '/media/stages.mp4', poster: '/media/stages-eleves.webp', alt: "Démo vidéo de l'application de gestion de stages : tableau de bord, comptes rendus, commentaires",
+    video: '/media/suivistage-demo.mp4', poster: '/media/suivistage-tableau-de-bord.webp', alt: "Démo vidéo de l'application de gestion de stages : tableau de bord, comptes rendus, commentaires",
   },
   {
     id: 'sketchbound', num: 'N° 04', nom: 'Sketchbound', titreHtml: '<em>Sketchbound</em>', type: 'Jeu vidéo',

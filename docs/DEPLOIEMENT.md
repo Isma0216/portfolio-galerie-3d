@@ -136,5 +136,5 @@ Note : certains bloqueurs de publicité bloquent aussi Umami. Les chiffres sont 
 ## 6. Avant de publier : à faire de ton côté
 
 - [ ] Déposer le **CV** dans `public/cv/` et renseigner `src/data/site.ts` (`cv: 'cv/Ismael-Zerouali-CV.pdf'`).
-- [ ] Vérifier que les captures et vidéos de « Gestion de stages » (`public/media/stages*`) ne contiennent que des **données fictives** : on y voit des noms d'élèves.
+- [ ] Vérifier que les captures et vidéos de « Gestion de stages » (`public/media/suivistage*`) ne contiennent que des **données fictives** : on y voit des noms d'élèves.
 - [ ] Ajouter des **mentions légales** : ton site présente ton activité de micro-entrepreneur. Il faut y indiquer ton nom, ton SIRET, une adresse de contact et l'hébergeur (Netlify, Inc., avec l'adresse postale indiquée sur netlify.com), plus la phrase sur Umami.

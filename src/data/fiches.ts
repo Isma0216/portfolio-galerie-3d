@@ -44,7 +44,7 @@ export const D: Fiche[] = [
 ${COMMANDES.map(c => `<div class="item"><div class="shot vid"><video src="${c.video}" poster="${c.poster}" muted loop playsinline autoplay preload="none" aria-label="Aperçu vidéo du site"></video></div><h3>${c.id === 'imserada' ? 'IMSERADA' : esc(c.nom)}</h3><p>${esc(c.resume)}</p><a href="${c.url.replace(/\/$/, '')}">Visiter le site ↗</a></div>`).join('\n')}`},
 creation('pointeo', 'APPLICATION WINDOWS', 'APPLICATION WINDOWS'),
 creation('stages', 'APPLICATION WEB', 'APPLICATION WEB', `
-<div class="thumbs"><img src="/media/stages-comptes-rendus.webp" alt="Liste des comptes rendus avec recherche, tri et statut vu / non vu" loading="lazy"><img src="/media/stages-eleves.webp" alt="Tableau de bord du professeur : statistiques et accès rapides" loading="lazy"><img src="/media/stages-modifier.webp" alt="Vue élève : modifier son compte rendu" loading="lazy"></div>`),
+<div class="thumbs"><img src="/media/suivistage-comptes-rendus.webp" alt="Liste des comptes rendus avec recherche, tri et statut vu / non vu" loading="lazy"><img src="/media/suivistage-tableau-de-bord.webp" alt="Tableau de bord du professeur : statistiques et accès rapides" loading="lazy"><img src="/media/suivistage-modifier.webp" alt="Vue élève : modifier son compte rendu" loading="lazy"></div>`),
 creation('sketchbound', 'ŒUVRE EN COURS', 'JEU VIDÉO'),
 creation('portfolio', 'GALERIE 3D', 'GALERIE 3D'),
 {id:'parcours',num:'N° 06',name:'Parcours',sub:'FORMATION & OUTILS',html:`<p class="eb">N° 06 · PARCOURS</p><h2>Mon <em>parcours</em></h2><p class="lead">Alternance, freelance, stages et formation.</p>
