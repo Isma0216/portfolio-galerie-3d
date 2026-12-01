@@ -70,10 +70,10 @@ export const CREATIONS: Creation[] = [
   {
     id: 'stages', num: 'N° 03', nom: 'Gestion de stages', titreHtml: 'Gestion de <em>stages</em>', type: 'Application web',
     accroche: 'Une application web pour suivre les stages : les élèves déposent leurs comptes rendus, les professeurs les suivent et les commentent.',
-    description: 'Connexion selon le rôle : l’administrateur gère les comptes, le professeur suit ses élèves et commente leurs comptes rendus, l’élève rédige et modifie les siens. Recherche, filtres et statut « vu / non vu ».',
-    tags: ['PHP', 'MySQL', 'HTML · CSS', '3 rôles'],
+    description: 'Connexion selon le rôle : l’administrateur gère les comptes, le professeur suit ses élèves et commente leurs comptes rendus, l’élève rédige et modifie les siens. Tableau de bord avec statistiques, recherche, filtres et statut « vu / non vu », interface noir et or pensée aussi pour mobile.',
+    tags: ['PHP', 'MySQL', 'HTML · CSS', '3 rôles', 'Responsive'],
     lien: { label: 'Voir le code sur GitHub', href: 'https://github.com/Isma0216/Application-Web-Gestion-De-Stages' },
-    video: '/media/stages.mp4', poster: '/media/stages-comptes-rendus.webp', alt: "Démo vidéo de l'application de gestion de stages",
+    video: '/media/stages.mp4', poster: '/media/stages-eleves.webp', alt: "Démo vidéo de l'application de gestion de stages : tableau de bord, comptes rendus, commentaires",
   },
   {
     id: 'sketchbound', num: 'N° 04', nom: 'Sketchbound', titreHtml: '<em>Sketchbound</em>', type: 'Jeu vidéo',
