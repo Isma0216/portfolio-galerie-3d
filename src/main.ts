@@ -9,6 +9,7 @@ import { initSecrets } from './ui/secrets';
 import { initSimple } from './ui/simple-mode';
 import { initCursor } from './ui/cursor';
 import { initAnalytics } from './analytics/track';
+import { initRideau } from './transition/rideau';
 
 // lien du CV (en-tête) ; '#' tant que le PDF n'est pas déposé dans public/cv/
 const cvTop = document.getElementById('cvTop') as HTMLAnchorElement;
@@ -22,6 +23,7 @@ initSimple();
 initCursor();
 initCurtain();
 initAnalytics();
+initRideau();
 
 setProgress(.08);
 function startLoad(): void {

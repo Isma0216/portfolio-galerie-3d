@@ -11,9 +11,9 @@ export interface Ref {
 }
 
 export const REFS: Ref[] = [
-  { where: 'mur-droit', z: 10, kind: 'image', src: 'logos/imserada.webp', w: 1.5 },
-  { where: 'mur-gauche', z: 16, kind: 'image', src: 'logos/acsc92.webp', w: .95 },
-  { where: 'mur-droit', z: 22.5, kind: 'image', src: 'logos/impact-academie-92.webp', w: 1 },
-  { where: 'mur-gauche', z: 29, kind: 'image', src: 'logos/esgi.webp', w: .95, bg: '#ffffff' },
+  { where: 'mur-droit', z: 10, kind: 'image', src: '/logos/imserada.webp', w: 1.5 },
+  { where: 'mur-gauche', z: 16, kind: 'image', src: '/logos/acsc92.webp', w: .95 },
+  { where: 'mur-droit', z: 22.5, kind: 'image', src: '/logos/impact-academie-92.webp', w: 1 },
+  { where: 'mur-gauche', z: 29, kind: 'image', src: '/logos/esgi.webp', w: .95, bg: '#ffffff' },
   { where: 'mur-gauche', z: 27.4, kind: 'texte', text: '↑ ↑ ↓ ↓ ← → ← → B A', color: '#f3ecdd', font: '500 60px Arial', scale: .62, y: 1.05 },
 ];

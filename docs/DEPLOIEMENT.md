@@ -38,7 +38,8 @@ git push -u origin main
 
 ## 3. Netlify
 
-### Option A : remplacer ton portfolio actuel (même adresse `portfolio-ismael-zerouali.netlify.app`)
+### Option A (conseillée) : remplacer ton portfolio actuel (même adresse `portfolio-ismael-zerouali.netlify.app`)
+Le site 2D garde les mêmes adresses qu'avant (`/`, `/projets/imserada.html`…) : les liens existants (LinkedIn, CV) continuent de marcher, et la galerie arrive en plus sur `/galerie/`.
 1. Netlify › ton site actuel › *Project configuration › Build & deploy › Continuous deployment* › **Link repository** (ou *Manage repository*) → choisis `portfolio-galerie-3d`.
 2. Les réglages sont lus dans `netlify.toml` (commande `npm run build`, dossier `dist`, Node 22) : rien à saisir.
 3. *Deploys › Trigger deploy*.
@@ -112,8 +113,10 @@ Vie privée : Umami ne dépose rien sur l'appareil (ni cookie ni stockage local)
 | Clics CV / GitHub / téléphone / e-mail | *Events* › `clic` › propriété `cible` |
 | Mode simple, visite guidée | événements `mode-simple` (depuis le rideau ou la galerie), `visite-guidee` (début, terminée, arrêtée) |
 | Secrets trouvés | `secret` › propriétés `secret` et `total` |
+| Passages entre le site 2D et la galerie 3D | `bascule` › propriété `vers` (`3d` ou `2d`) ; les pages `/` et `/galerie/` dans *Pages* |
+| Clics sur le site 2D vs la galerie | `clic` › propriété `site` (`2d` ou `3d`) |
 
-Les événements sont envoyés depuis `src/analytics/track.ts`, qui écoute le bus `src/core/events.ts`. La liste complète est en tête du fichier.
+Les événements sont envoyés depuis `src/analytics/umami.ts` (communs aux deux sites) et `src/analytics/track.ts` (galerie, qui écoute le bus `src/core/events.ts`). La liste complète est en tête du fichier.
 
 ### Liens de provenance (important)
 L'application LinkedIn et certaines messageries masquent la provenance. Mets donc des liens marqués partout où tu partages ton portfolio :
