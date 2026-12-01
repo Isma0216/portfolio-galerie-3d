@@ -12,7 +12,7 @@ export const PROFIL = {
   specialites: 'Sites web, IA & SaaS',
   ville: 'Châtillon (92)',
   zone: 'Hauts-de-Seine · Paris et alentours',
-  depuis: 2024,
+  depuis: 2023,
   accroche: "Un site qui vous ramène des clients, des tâches automatisées qui vous font gagner des heures, ou un outil métier qui vous appartient au lieu d'empiler les abonnements.",
   pour: 'commerces, indépendants, associations et PME',
   contact: {
@@ -37,11 +37,11 @@ export const PROFIL = {
   parcours: [
     { quand: 'Depuis sept. 2026', titre: 'Alternance · Studio Mistigri', detail: 'Développeur web & automatisation' },
     { quand: "2026 — aujourd'hui", titre: 'ESGI · Ingénierie du web', detail: '3e année, en alternance' },
-    { quand: 'Depuis 2024', titre: 'Micro-entreprise · Développeur freelance', detail: "Sites et outils web pour commerces, associations et PME d'Île-de-France" },
+    { quand: 'Depuis 2023', titre: 'Micro-entreprise · Développeur freelance', detail: "Sites et outils web pour commerces, associations et PME d'Île-de-France" },
     { quand: 'Mai — juil. 2026', titre: 'Bénévolat · deux associations de Châtillon', detail: 'Châtillon Boxing Club et Impact Académie 92' },
     { quand: 'Janv. — févr. 2026', titre: 'Stage · C-SRD', detail: 'Site imserada.fr, de l’intégration à la mise en production' },
     { quand: 'Juin — juil. 2025', titre: 'Stage · Studio Mistigri', detail: 'Application web, corrections de bugs' },
-    { quand: '2024 — 2026', titre: 'BTS SIO · option SLAM', detail: 'Lycée Paul Lapie, Courbevoie' },
+    { quand: '2023 — 2026', titre: 'BTS SIO · option SLAM', detail: 'Lycée Paul Lapie, Courbevoie' },
   ] satisfies Etape[],
   outils: ['Angular', 'NestJS', 'Node.js', 'TypeScript', 'JavaScript', 'HTML · CSS', 'PHP', 'Python', 'MySQL', 'Docker', 'Git', 'Linux', 'Make', 'Notion', 'Playwright', 'Figma', 'Three.js', 'SEO'],
   langues: [['Français', 'langue maternelle'], ['Anglais', 'professionnel'], ['Arabe', 'notions']] as [string, string][],

@@ -21,7 +21,7 @@ Portfolio en **galerie d'art 3D**, noir et or. Le visiteur arrive devant un **ri
 | 03 | Gestion de stages | App **PHP / MySQL**, 3 rôles. Vidéo + 3 miniatures. Lien : `github.com/Isma0216/Application-Web-Gestion-De-Stages` |
 | 04 | Sketchbound | Cadre voilé « Œuvre en cours ». Une démo jouable (build Phaser) sera ajoutée plus tard |
 | 05 | Ce portfolio | Three.js, WebGL, JS, HTML/CSS, responsive |
-| 06 | Parcours | Alternance Studio Mistigri (en cours) · ESGI Ingénierie du web (2026–) · Stage Mistigri SARL · Stage C-SRD · BTS SIO SLAM Lycée Paul Lapie (2024–2026). Outils. |
+| 06 | Parcours | Alternance Studio Mistigri (en cours) · ESGI Ingénierie du web (2026–) · Stage Mistigri SARL · Stage C-SRD · BTS SIO SLAM Lycée Paul Lapie (2023–2026). Outils. |
 | 07 | Contact | Mur du fond « EN TRAVAUX » : 06 41 88 14 27 · ismael.zerouali06@gmail.com |
 
 **Références cachées** (hors menu, fiches à part) : Fourche de Ganado (Resident Evil 4), Hache de Lee Everett (The Walking Dead S1, Telltale), Étoile des Joestar (JoJo). Logos au mur : IMSERADA, Châtillon Boxing Club, Impact Académie 92, ESGI. Code Konami écrit en petit, en blanc, sur le mur gauche.
