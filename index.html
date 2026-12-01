@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#0C0C0F">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ismaël Zerouali","url":"%VITE_SITE_URL%/","jobTitle":"Développeur web full-stack","email":"mailto:ismael.zerouali06@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Châtillon","postalCode":"92320","addressCountry":"FR"},"alumniOf":"ESGI","knowsAbout":["HTML","CSS","JavaScript","Angular","NestJS","Node.js","PHP","Python","MySQL","Docker","Three.js","SEO"],"sameAs":["https://github.com/Isma0216","https://www.linkedin.com/in/isma%C3%ABl-zerouali-2b8475330/"]}</script>
 <!-- CSS chargé par le HTML : présent dès le premier affichage (au build, il est injecté directement dans la page) -->
-<link rel="stylesheet" href="/src/site2d/fonts.css">
+<link rel="stylesheet" href="/src/styles/commun.css">
 <link rel="stylesheet" href="/src/site2d/site.css">
 <link rel="stylesheet" href="/src/site2d/galerie-theme.css">
 <link rel="stylesheet" href="/src/transition/rideau.css">
@@ -32,7 +32,7 @@
 <svg id="fil" aria-hidden="true" focusable="false"><g class="fil-seg"><path class="glow"/><path class="core"/></g><g class="fil-seg"><path class="glow"/><path class="core"/></g><circle class="fil-head" r="3.5"/></svg>
 
 <nav id="nav">
-  <a class="brand" href="#top"><span class="dot"></span><b>IZ</b></a>
+  <a class="brand iz-nom" href="#top"><!--iz:entete--></a>
   <div class="nav-links">
     <a href="#works">Commandes</a>
     <a href="#creations">Créations</a>
@@ -40,195 +40,64 @@
     <a href="#about">À propos</a>
     <a href="#contact">Contact</a>
   </div>
-  <a class="go3d" href="/galerie/" data-go3d aria-label="Passer au site en 3D (galerie)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>Site en 3D</a>
+  <!--iz:bascule-2d-->
 </nav>
 
 <main id="top" class="wrap">
 
   <!-- HERO -->
   <section class="hero">
-    <span class="eyebrow hero-eyebrow rise d1">Ismaël Zerouali — Développeur web full-stack · Châtillon (92)</span>
+    <span class="eyebrow hero-eyebrow rise d1"><!--iz:titre--></span>
     <h1 class="hero-h">
       Je conçois des sites web <span class="slot" id="slot" aria-hidden="true"><span class="on">sur-mesure,</span><span>rapides,</span><span>sécurisés,</span><span>uniques,</span></span><span class="sr-only">sur-mesure,</span> de la première maquette à la <em>mise en ligne</em>.
     </h1>
     <p class="hero-thesis rise d3">
-      Pour des entreprises, des associations et des clubs d'Île-de-France.
+      <!--iz:accroche-->
     </p>
     <div class="hero-foot rise d4">
-      <span class="avail">Île-de-France · <i>Ouvert à vos projets de sites web</i></span>
+      <span class="avail">Île-de-France · <i>Ouvert à vos projets</i></span>
       <a class="scrollcue" href="#works"><span>↓</span> Voir les projets</a>
     </div>
   </section>
 
-  <!-- WORKS -->
+  <!-- N° 01 · COMMANDES (contenu : src/data/projets.ts) -->
   <section class="works" id="works">
     <div class="sec-head" data-reveal>
       <h2>Les <em>commandes</em></h2>
-      <span class="count">N° 01 · 03 sites livrés</span>
+      <span class="count">N° 01 · <!--iz:nb-commandes--> sites livrés</span>
     </div>
-
-    <!-- 01 IMPACT -->
-    <article data-page-src="/site/pages/impact.webp" class="project" style="--accent:var(--impact)" data-accent="#D4AF5A">
-      <div class="p-info" data-reveal>
-        <div class="p-index"><span class="bar"></span>N° 01 <span class="p-type">Association sportive &amp; humanitaire</span></div>
-        <h3 style="view-transition-name:t-impact">Impact Académie 92</h3>
-        <p class="desc">
-          Site vitrine mono-page pour une association de Châtillon : présentation des
-          coachs, tarifs et plannings, page légale. Portraits en noir &amp; blanc, mise en
-          couleur au survol.
-        </p>
-        <div class="tags"><span>HTML / CSS</span><span>Single-page</span><span>Python · PIL</span><span>QA visuel</span></div>
-        <a class="visit" href="https://impact-academie92.fr/" target="_blank" rel="noopener">
-          Voir le site <span class="arw">↗</span>
-        </a>
-        <a class="visit visit-case" href="projets/impact-academie-92.html">Étude de cas <span class="arw">→</span></a>
-      </div>
-      <a class="plate" data-reveal href="https://impact-academie92.fr/" target="_blank" rel="noopener" aria-label="Ouvrir le site Impact Académie 92 (nouvel onglet)"><span class="cta3d" aria-hidden="true">Visiter le site ↗</span>
-        <div class="chrome"><i></i><i></i><i></i><span class="url">impact-academie92.fr</span><span class="go" aria-hidden="true">Visiter ↗</span></div>
-        <div class="shot">
-          <div class="fallback"><span class="fw">Impact Académie 92</span><span class="fs">Châtillon · 92</span></div>
-          <img class="shot-img" loading="lazy" alt="Aperçu du site Impact Académie 92"
-               data-site="https://impact-academie92.fr/"
-               src="/site/shots/impact.jpg">
-        </div>
-      </a>
-    </article>
-
-    <!-- 02 CHÂTILLON BOXING -->
-    <article data-page-src="/site/pages/boxing.webp" class="project" style="--accent:var(--boxing)" data-accent="#C9963F">
-      <div class="p-info" data-reveal>
-        <div class="p-index"><span class="bar"></span>N° 02 <span class="p-type">Club de boxe &amp; sports de combat</span></div>
-        <h3 style="view-transition-name:t-boxing">Châtillon Boxing Club</h3>
-        <p class="desc">
-          Refonte complète du site du club (ACSC92) sur un thème « arène » : métaphore
-          coin rouge / coin bleu, présentation des disciplines et des coachs, traitement
-          et recadrage des portraits.
-        </p>
-        <div class="tags"><span>HTML / CSS</span><span>Variables CSS</span><span>Python · PIL</span><span>Direction artistique</span></div>
-        <a class="visit" href="https://chatillon-boxing-club.fr/" target="_blank" rel="noopener">
-          Voir le site <span class="arw">↗</span>
-        </a>
-        <a class="visit visit-case" href="projets/chatillon-boxing-club.html">Étude de cas <span class="arw">→</span></a>
-        <div class="p-note">Kick-boxing · Muay Thaï · MMA · Cardio Boxing · Kids</div>
-      </div>
-      <a class="plate" data-reveal href="https://chatillon-boxing-club.fr/" target="_blank" rel="noopener" aria-label="Ouvrir le site Châtillon Boxing Club (nouvel onglet)"><span class="cta3d" aria-hidden="true">Visiter le site ↗</span>
-        <div class="chrome"><i></i><i></i><i></i><span class="url">chatillon-boxing-club.fr</span><span class="go" aria-hidden="true">Visiter ↗</span></div>
-        <div class="shot">
-          <div class="fallback"><span class="fw">Châtillon Boxing Club</span><span class="fs">Entre dans l'arène</span></div>
-          <img class="shot-img" loading="lazy" alt="Aperçu du site Châtillon Boxing Club"
-               data-site="https://chatillon-boxing-club.fr/"
-               src="/site/shots/boxing.jpg">
-        </div>
-      </a>
-    </article>
-
-    <!-- 03 IMSERADA -->
-    <article data-page-src="/site/pages/imserada.webp" class="project" style="--accent:var(--imserada)" data-accent="#E2C275">
-      <div class="p-info" data-reveal>
-        <div class="p-index"><span class="bar"></span>N° 03 <span class="p-type">Cabinet d'intelligence économique</span></div>
-        <h3 style="view-transition-name:t-imserada">Imserada</h3>
-        <p class="desc">
-          Site vitrine 5 pages pour un cabinet de sécurisation d'opérations à haut risque
-          sur le corridor Europe–Inde. Identité prestige, mur de références clients,
-          page légale conforme RGPD.
-        </p>
-        <div class="tags"><span>HTML / CSS</span><span>Design responsive</span><span>Multi-pages</span><span>RGPD</span></div>
-        <a class="visit" href="https://imserada.fr/" target="_blank" rel="noopener">
-          Voir le site <span class="arw">↗</span>
-        </a>
-        <a class="visit visit-case" href="projets/imserada.html">Étude de cas <span class="arw">→</span></a>
-      </div>
-      <a class="plate" data-reveal href="https://imserada.fr/" target="_blank" rel="noopener" aria-label="Ouvrir le site Imserada (nouvel onglet)"><span class="cta3d" aria-hidden="true">Visiter le site ↗</span>
-        <div class="chrome"><i></i><i></i><i></i><span class="url">imserada.fr</span><span class="go" aria-hidden="true">Visiter ↗</span></div>
-        <div class="shot">
-          <div class="fallback"><span class="fw">Imserada</span><span class="fs">Europe ↔ India</span></div>
-          <img class="shot-img" loading="lazy" alt="Aperçu du site Imserada"
-               data-site="https://imserada.fr/"
-               src="/site/shots/imserada.jpg">
-        </div>
-      </a>
-    </article>
+<!--iz:commandes-->
   </section>
 
-
-  <!-- CRÉATIONS : les autres œuvres de la galerie 3D (N° 02 à 05) -->
+  <!-- N° 02 à 05 · CRÉATIONS (contenu : src/data/projets.ts) -->
   <section class="creations" id="creations">
     <div class="sec-head" data-reveal>
       <h2>Mes <em>créations</em></h2>
       <span class="count">N° 02 — 05 · Applications &amp; projets</span>
     </div>
-    <div class="oeuvres">
-      <article class="oeuvre" data-reveal>
-        <div class="cadre"><video muted loop playsinline preload="none" poster="/media/pointeo.webp" aria-label="Démo vidéo de Pointeo"><source src="/media/pointeo.mp4" type="video/mp4"></video></div>
-        <div class="cartel"><b>N° 02</b><strong>Pointeo</strong></div>
-        <span class="sous">Application Windows</span>
-        <p>Met le curseur en valeur pendant vos démos et vos cours : effets de clic, anneau qui suit la souris, dessin à l'écran, raccourcis clavier. Version gratuite complète, sans filigrane, et une version Pro en achat unique.</p>
-        <div class="tags"><span>Windows</span><span>Effets de clic</span><span>Dessin à l'écran</span></div>
-        <div class="liens"><a class="visit" href="https://github.com/Isma0216/Pointeo-releases" target="_blank" rel="noopener">Télécharger <span class="arw">↗</span></a></div>
-      </article>
-      <article class="oeuvre" data-reveal>
-        <div class="cadre"><video muted loop playsinline preload="none" poster="/media/stages-comptes-rendus.webp" aria-label="Démo vidéo de l'application de gestion de stages"><source src="/media/stages.mp4" type="video/mp4"></video></div>
-        <div class="cartel"><b>N° 03</b><strong>Gestion de stages</strong></div>
-        <span class="sous">Application web</span>
-        <p>Les élèves déposent leurs comptes rendus, les professeurs les suivent et les commentent, l'administrateur gère les comptes. Connexion selon le rôle, recherche, filtres et statut « vu / non vu ».</p>
-        <div class="tags"><span>PHP</span><span>MySQL</span><span>HTML · CSS</span><span>3 rôles</span></div>
-        <div class="liens"><a class="visit" href="https://github.com/Isma0216/Application-Web-Gestion-De-Stages" target="_blank" rel="noopener">Voir le code <span class="arw">↗</span></a></div>
-      </article>
-      <article class="oeuvre" data-reveal>
-        <div class="cadre"><div class="voile"><i>Œuvre en cours</i><span>DÉVOILEMENT PROCHAIN</span></div></div>
-        <div class="cartel"><b>N° 04</b><strong>Sketchbound</strong></div>
-        <span class="sous">Jeu vidéo</span>
-        <p>Un jeu de plateforme de précision où l'on dessine son propre personnage. Une démo jouable arrivera ici, directement dans le navigateur.</p>
-        <div class="tags"><span>Phaser</span><span>TypeScript</span><span>Support manette</span></div>
-      </article>
-      <article class="oeuvre" data-reveal>
-        <div class="cadre"><img src="/media/galerie.webp" alt="La galerie 3D : couloir, fontaine et aliens visiteurs" loading="lazy"></div>
-        <div class="cartel"><b>N° 05</b><strong>La galerie 3D</strong></div>
-        <span class="sous">Ce portfolio, en 3D</span>
-        <p>Un musée à visiter, sur ordinateur comme sur téléphone : tableaux animés, aliens visiteurs, ciel étoilé, secrets à trouver. Le rideau s'affiche tout de suite pendant que la 3D se charge.</p>
-        <div class="tags"><span>Three.js</span><span>WebGL</span><span>TypeScript</span><span>Vite</span></div>
-        <div class="liens"><a class="visit" href="/galerie/" data-go3d>Visiter la galerie <span class="arw">→</span></a></div>
-      </article>
+    <div class="oeuvres"><!--iz:creations-->
     </div>
   </section>
 
-  <!-- SERVICES -->
+  <!-- SERVICES (contenu : src/data/profil.ts) -->
   <section class="services" id="services">
     <div class="sec-head" data-reveal>
-      <h2>Ce que je fais</h2>
-      <span class="count">Micro-entreprise · Île-de-France</span>
+      <h2>Ce que je <em>fais</em></h2>
+      <span class="count">Micro-entreprise · depuis <!--iz:depuis--></span>
     </div>
-    <div class="svc-grid">
-      <article class="svc" data-reveal><div class="svc-in">
-        <span class="svc-num">01</span><svg class="svc-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="28" rx="3"/><path d="M5 16h38M10 12.5h.01M14 12.5h.01M18 12.5h.01M24 22v9M19.5 26.5h9"/><path d="M17 41h14"/></svg>
-        <h3>Création de site</h3>
-        <p>Un site vitrine sur-mesure, rapide et pensé pour être trouvé sur Google&nbsp;: de la première maquette à la mise en ligne.</p>
-        <ul><li>Design sur-mesure</li><li>Responsive</li><li>Mise en ligne</li></ul>
-      </div></article>
-      <article class="svc" data-reveal><div class="svc-in">
-        <span class="svc-num">02</span><svg class="svc-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M39 20a15 15 0 0 0-27.5-6.5L8 18"/><path d="M8 9v9h9"/><path d="M9 28a15 15 0 0 0 27.5 6.5L40 30"/><path d="M40 39v-9h-9"/></svg>
-        <h3>Refonte</h3>
-        <p>Votre site a pris de l'âge&nbsp;? Je le modernise&nbsp;: nouveau design, contenus revus et meilleures performances.</p>
-        <ul><li>Nouveau design</li><li>Performances</li><li>Contenus</li></ul>
-      </div></article>
-      <article class="svc" data-reveal><div class="svc-in">
-        <span class="svc-num">03</span><svg class="svc-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="21" r="13"/><path d="M30.5 30.5 42 42"/><path d="M15 25l4-4 3 3 5-6"/></svg>
-        <h3>Référencement</h3>
-        <p>Être trouvé par vos clients près de chez vous&nbsp;: audit SEO, recherche de mots-clés et optimisation de vos pages.</p>
-        <ul><li>Audit SEO</li><li>Mots-clés</li><li>Visibilité locale</li></ul>
-      </div></article>
+    <div class="svc-grid"><!--iz:services-->
     </div>
     <div class="svc-cta" data-reveal>
-      <p>Un projet en tête&nbsp;?</p>
+      <div><p>Un projet en tête&nbsp;?</p><!--iz:atouts--></div>
       <a class="visit" href="#contact">Parlons-en <span class="arw">→</span></a>
     </div>
   </section>
 
-  <!-- ABOUT -->
+  <!-- N° 06 · À PROPOS (contenu : src/data/profil.ts) -->
   <section class="about" id="about">
     <div class="sec-head" data-reveal>
-      <h2>À propos</h2>
-      <span class="count">Châtillon · 92</span>
+      <h2>À <em>propos</em></h2>
+      <span class="count">N° 06 · Châtillon · 92</span>
     </div>
     <div class="about-grid">
       <div class="about-body" data-reveal>
@@ -239,58 +108,40 @@
         </p>
         <p>
           Je suis en 3<sup>e</sup> année d'ingénierie du web à l'ESGI, en alternance comme
-          développeur web au Studio Mistigri. En parallèle, je gère ma micro-entreprise :
-          prospection, cadrage, conception et mise en ligne de sites pour artisans et TPE
-          d'Île-de-France.
+          développeur web &amp; automatisation au Studio Mistigri. En parallèle, depuis <!--iz:depuis-->, ma
+          micro-entreprise accompagne <!--iz:pour--> de A à Z : cadrage, design,
+          développement, mise en ligne, SEO et suivi.
         </p>
         <p>
-          De la maquette au déploiement, je m'occupe de tout : direction artistique,
-          intégration, responsive, traitement d'images et pages légales conformes.
+          Sites vitrines, e-commerce, automatisations (Make, Notion, API, chatbots) et
+          applications sur mesure : je m'occupe de tout, de la direction artistique à l'hébergement.
         </p>
       </div>
       <aside class="about-side" data-reveal>
         <h4>Compétences</h4>
-        <div class="skills">
-          <span>Angular</span><span>HTML · CSS · JS</span><span>NestJS</span><span>Node.js</span>
-          <span>PHP</span><span>Python</span><span>MySQL</span><span>Docker</span><span>Git</span>
-          <span>Linux</span><span>Playwright</span><span>Figma</span><span>Three.js</span><span>SEO</span>
-        </div>
+        <!--iz:competences-->
+        <h4>Langues</h4>
+        <!--iz:langues-->
         <h4>Parcours</h4>
-        <ul class="path">
-          <li><span class="yr">Aujourd'hui · en cours</span><span class="ti">Alternance · Studio Mistigri</span><span class="de">Développeur web</span></li>
-          <li><span class="yr">2026 — aujourd'hui</span><span class="ti">ESGI · Ingénierie du web</span><span class="de">3<sup>e</sup> année, en alternance</span></li>
-          <li><span class="yr">En continu</span><span class="ti">Micro-entreprise · Création de sites</span><span class="de">Artisans, associations &amp; TPE d'Île-de-France</span></li>
-          <li><span class="yr">Stage</span><span class="ti">Mistigri SARL</span><span class="de">Développement web</span></li>
-          <li><span class="yr">Stage</span><span class="ti">C-SRD</span><span class="de">Livraison du site imserada.fr</span></li>
-          <li><span class="yr">2024 — 2026</span><span class="ti">BTS SIO · option SLAM</span><span class="de">Lycée Paul Lapie, Courbevoie</span></li>
-        </ul>
+        <!--iz:parcours-->
       </aside>
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- N° 07 · CONTACT (contenu : src/data/profil.ts) -->
   <section class="contact" id="contact">
     <video class="contact-video" muted loop playsinline preload="none" poster="/site/video/gold-poster.webp" aria-hidden="true" tabindex="-1">
       <source src="/site/video/gold-loop.webm" type="video/webm">
       <source src="/site/video/gold-loop.mp4" type="video/mp4">
     </video>
     <div class="contact-inner" data-reveal>
-      <span class="eyebrow" style="justify-content:center">Une idée · un projet · un site</span>
+      <span class="eyebrow" style="justify-content:center">N° 07 · Une idée · un projet · un site</span>
       <h2 style="margin-top:1.4rem">Travaillons <em>ensemble</em></h2>
       <p>
-        Un site pour votre commerce ou votre association, ou une offre
-        d'alternance : écrivez-moi ou appelez-moi, je réponds vite.
+        Un site pour votre commerce ou votre association, une automatisation, un outil
+        sur mesure, ou une offre d'alternance : écrivez-moi ou appelez-moi, je réponds vite.
       </p>
-      <div class="mail-row">
-        <a class="mail" href="mailto:ismael.zerouali06@gmail.com">ismael.zerouali06@gmail.com</a>
-        <button class="copy-mail" type="button" data-mail="ismael.zerouali06@gmail.com">Copier</button>
-        <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
-      </div>
-      <div class="tel-row"><a class="tel" href="tel:+33641881427">06 41 88 14 27</a></div>
-      <div class="socials">
-        <a href="https://www.linkedin.com/in/isma%C3%ABl-zerouali-2b8475330/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://github.com/Isma0216" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
+      <!--iz:contact-->
       <div class="sig-slot" aria-hidden="true"></div>
     </div>
   </section>

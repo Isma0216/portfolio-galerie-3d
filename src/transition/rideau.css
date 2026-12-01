@@ -27,20 +27,3 @@ html.iz-rideau:not(.iz-rideau-police)::after{color:transparent;text-shadow:none}
   html.iz-rideau::after{transform:none;opacity:0;transition:opacity .35s}
   html.iz-rideau-bas::after{opacity:1}
 }
-
-/* Bouton doré « Site en 3D » (site 2D) : dans le header fixe, donc toujours visible */
-.go3d{
-  display:inline-flex;align-items:center;gap:.55rem;flex:none;
-  padding:.62rem 1.05rem .62rem .9rem;border-radius:999px;
-  font:700 .74rem/1 var(--font-mono,ui-monospace,monospace);letter-spacing:.1em;text-transform:uppercase;
-  color:#16110a;background:linear-gradient(135deg,#f3d98b 0%,#d4af5a 45%,#a8823a 100%);
-  box-shadow:0 0 0 1px rgba(255,236,180,.45) inset,0 6px 22px rgba(212,175,90,.35);
-  position:relative;overflow:hidden;isolation:isolate;transition:transform .25s ease,box-shadow .25s ease;
-}
-.go3d svg{width:17px;height:17px;flex:none}
-.go3d::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:go3d-shine 3.6s ease-in-out 1.2s infinite}
-.go3d:hover,.go3d:focus-visible{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(255,236,180,.6) inset,0 10px 30px rgba(212,175,90,.55)}
-.go3d:focus-visible{outline:2px solid #f3d98b;outline-offset:3px}
-@keyframes go3d-shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-@media (max-width:520px){.go3d{padding:.58rem .85rem;font-size:.68rem}}
-@media (prefers-reduced-motion:reduce){.go3d::before{animation:none}}

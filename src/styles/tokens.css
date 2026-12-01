@@ -1,0 +1,39 @@
+/* ============================================================
+   TOKENS COMMUNS — site 2D et galerie 3D
+   Une seule source pour les couleurs, polices, courbes et ombres.
+   Chaque site s'y branche (src/styles/main.css pour la galerie, src/site2d/site.css pour le 2D) :
+   changer une valeur ici la change partout.
+   ============================================================ */
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/inter/wght.css';
+
+:root{
+  color-scheme:dark;
+  /* couleurs */
+  --iz-noir:#0B0A08;        /* fond */
+  --iz-noir-2:#13110D;      /* cartes, panneaux */
+  --iz-noir-3:#1C1915;
+  --iz-or:#D4AF5A;          /* accent principal */
+  --iz-or-clair:#F0D38A;    /* survol */
+  --iz-or-fonce:#B89A55;    /* libellés */
+  --iz-ivoire:#EEE7D8;      /* texte principal */
+  --iz-texte:#C2B9A7;       /* texte courant */
+  --iz-gris:#A39A8A;        /* texte secondaire */
+  --iz-gris-2:#6E665A;
+  --iz-ligne:#2A251C;       /* séparateurs */
+  --iz-ligne-claire:rgba(238,231,216,.11);
+  --iz-cartel:#ECE3CF;      /* cartels ivoire sous les œuvres */
+  --iz-cartel-texte:#7A5D24;
+  /* polices */
+  --iz-serif:'Cormorant Garamond Variable','Cormorant Garamond',Georgia,serif;
+  --iz-sans:'Inter Variable',Inter,system-ui,sans-serif;
+  /* mouvement */
+  --iz-ease:cubic-bezier(.2,.8,.2,1);
+  --iz-ease-rideau:cubic-bezier(.7,0,.2,1);
+  /* marges de l'en-tête (identiques sur les deux sites : le nom et l'interrupteur ne bougent pas d'un site à l'autre) */
+  --iz-entete-y:20px;
+  --iz-entete-x:clamp(18px,4vw,64px);
+  /* cadre doré des œuvres (tableaux, aperçus, images) */
+  --iz-cadre:0 0 0 7px #120F0B,0 0 0 8px rgba(212,175,90,.7),0 40px 80px -36px rgba(0,0,0,.9);
+}

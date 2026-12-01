@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin, type ViteDevServer } from 'vite';
 import { resolve } from 'node:path';
 
 /** Injecte les feuilles de style directement dans chaque page HTML au build :
@@ -25,6 +25,34 @@ function inlineCss(): Plugin {
   };
 }
 
+/** Contenu commun : remplace les marqueurs <!--iz:nom--> des pages HTML par le HTML généré depuis
+ *  src/data (profil.ts, projets.ts, fiches.ts) via src/site2d/render.ts — en dev comme au build.
+ *  Une seule source de contenu pour le site 2D et la galerie 3D. */
+function contenuCommun(): Plugin {
+  let server: ViteDevServer | undefined;
+  return {
+    name: 'contenu-commun',
+    configureServer(s) {
+      server = s;
+      // une donnée modifiée → rechargement de la page (le HTML est régénéré)
+      s.watcher.on('change', f => { if (/src[\\/](data|site2d[\\/]render)/.test(f)) s.ws.send({ type: 'full-reload' }); });
+    },
+    transformIndexHtml: {
+      order: 'pre',
+      async handler(html) {
+        const mod = server
+          ? (await server.ssrLoadModule('/src/site2d/render.ts')) as typeof import('./src/site2d/render')
+          : await import('./src/site2d/render');
+        const r = mod.rendu();
+        return html.replace(/<!--iz:([\w-]+)-->/g, (_, k: string) => {
+          if (!(k in r)) throw new Error(`Marqueur inconnu <!--iz:${k}--> (src/site2d/render.ts)`);
+          return r[k];
+        });
+      },
+    },
+  };
+}
+
 /** pages « étude de cas » du site 2D (dossier projets/) */
 const PROJETS = ['impact-academie-92', 'chatillon-boxing-club', 'imserada'];
 
@@ -46,7 +74,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd());
   const site = (env.VITE_SITE_URL || 'https://portfolio-ismael-zerouali.netlify.app').replace(/\/$/, '');
   return {
-  plugins: [inlineCss(), seoFiles(site)],
+  plugins: [contenuCommun(), inlineCss(), seoFiles(site)],
   build: {
     target: 'es2022',
     // Three.js seul fait ~600 ko non compressé : on le met dans son propre fichier, mis en cache longtemps

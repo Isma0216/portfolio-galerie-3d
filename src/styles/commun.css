@@ -1,0 +1,55 @@
+/* ============================================================
+   COMPOSANTS COMMUNS — mêmes éléments d'interface sur le site 2D et la galerie 3D
+   ============================================================ */
+@import './tokens.css';
+
+/* ---------- bloc nom (en-tête) ---------- */
+.iz-nom{display:flex;flex-direction:column;gap:3px;color:var(--iz-ivoire);text-decoration:none}
+.iz-nom b{font-family:var(--iz-serif);font-weight:600;font-size:clamp(24px,2.6vw,34px);line-height:1.02;letter-spacing:.005em}
+.iz-nom span{font-family:var(--iz-sans);font-size:13px;color:var(--iz-gris);letter-spacing:.01em}
+.iz-nom span em{font-style:normal;color:var(--iz-or)}
+@media (max-width:700px){.iz-nom b{font-size:23px}.iz-nom span{font-size:12px}}
+@media (max-width:420px){.iz-nom span{display:none}}
+
+/* ---------- interrupteur 2D | 3D (même place, même forme sur les deux sites) ---------- */
+.iz-bascule{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;flex:none;
+  padding:4px;border:1px solid rgba(212,175,90,.55);border-radius:999px;background:rgba(11,10,8,.72);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.iz-bascule::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;
+  background:linear-gradient(135deg,#f3d98b 0%,var(--iz-or) 45%,#a8823a 100%);box-shadow:0 0 18px rgba(212,175,90,.45);
+  transition:transform .45s var(--iz-ease)}
+.iz-bascule[data-actif="3d"]::before{transform:translateX(100%)}
+.iz-bascule a,.iz-bascule span{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-width:58px;min-height:36px;padding:0 14px;border-radius:999px;
+  font:600 12px/1 var(--iz-sans);letter-spacing:.14em;color:var(--iz-ivoire);text-decoration:none;transition:color .3s}
+.iz-bascule span{color:#16110a;cursor:default}
+.iz-bascule a:hover{color:var(--iz-or-clair)}
+.iz-bascule a:focus-visible{outline:2px solid var(--iz-or-clair);outline-offset:2px}
+.iz-bascule svg{width:15px;height:15px;flex:none}
+/* au survol de l'option inactive, le curseur doré « tire » légèrement vers elle */
+.iz-bascule[data-actif="2d"]:has(a:hover)::before{transform:translateX(8%)}
+.iz-bascule[data-actif="3d"]:has(a:hover)::before{transform:translateX(92%)}
+@media (max-width:420px){.iz-bascule a{min-width:46px;padding:0 10px}.iz-bascule svg{display:none}}
+@media (prefers-reduced-motion:reduce){.iz-bascule::before{transition:none}}
+
+/* ---------- boutons ---------- */
+.iz-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;
+  border:1px solid var(--iz-or);color:var(--iz-or);background:rgba(11,10,8,.6);
+  font:500 14px/1 var(--iz-sans);text-decoration:none;transition:background .25s,color .25s}
+.iz-btn:hover,.iz-btn:focus-visible{background:var(--iz-or);color:var(--iz-noir)}
+.iz-btn.or{background:var(--iz-or);color:var(--iz-noir)}
+.iz-btn.or:hover,.iz-btn.or:focus-visible{background:var(--iz-or-clair)}
+
+/* ---------- cartel ivoire ---------- */
+.iz-cartel{display:inline-block;background:var(--iz-cartel);color:#16130F;padding:.55rem .9rem .5rem;
+  box-shadow:inset 0 0 0 1px var(--iz-or-fonce),0 10px 24px -14px rgba(0,0,0,.9)}
+.iz-cartel b{display:block;font-family:var(--iz-serif);font-size:.95rem;color:var(--iz-cartel-texte);font-weight:600}
+.iz-cartel strong{font-family:var(--iz-serif);font-size:1.55rem;font-weight:600;line-height:1.05}
+
+/* ---------- frange dorée (bas du rideau) : séparateur de sections ---------- */
+.iz-frange{height:36px;background:
+  radial-gradient(circle at 16px 0,var(--iz-or) 12px,transparent 13px) 0 8px/32px 28px repeat-x,
+  linear-gradient(var(--iz-or),var(--iz-or)) 0 0/100% 7px no-repeat}
+
+/* ---------- curseur doré façon Pointeo (src/ui/cursor.ts), sur les deux sites ---------- */
+#pcur{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147482000}

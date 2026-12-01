@@ -1,16 +1,14 @@
 /* Styles de la galerie (prototype index.html l. 20–151, inchangés).
    Chargé par galerie/index.html ; au build, injecté directement dans la page (plugin inline-css de vite.config.ts) :
    aucune requête bloquante, le rideau s'affiche immédiatement. */
-@import '@fontsource-variable/inter/wght.css';
-@import '@fontsource-variable/cormorant-garamond/wght.css';
-@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
-:root{color-scheme:dark;--serif:'Cormorant Garamond Variable','Cormorant Garamond',Georgia,serif;--sans:'Inter Variable',Inter,system-ui,sans-serif;--bg:#0B0A08;--ink:#EEE7D8;--mute:#A39A8A;--gold:#D4AF5A;--line:#2A251C;--card:#13110D}
+/* polices et couleurs : tokens communs aux deux sites (src/styles/tokens.css, chargé par commun.css) */
+:root{--serif:var(--iz-serif);--sans:var(--iz-sans);--bg:var(--iz-noir);--ink:var(--iz-ivoire);--mute:var(--iz-gris);--gold:var(--iz-or);--line:var(--iz-ligne);--card:var(--iz-noir-2)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow:hidden}
 a{color:var(--gold);text-decoration:none}a:hover{color:#F0D38A}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px max(3vw,18px);pointer-events:none;z-index:2}
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:var(--iz-entete-y) var(--iz-entete-x);pointer-events:none;z-index:2}
 .top>*{pointer-events:auto}
 .name{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3vw,38px);line-height:1.05;margin:0}
 .role{color:var(--mute);font-size:14px;margin-top:4px}.role em{color:var(--gold);font-style:normal}
@@ -96,7 +94,6 @@ body.nogl .hbtns .simplebtn span{display:inline}
 aside .close{all:unset;box-sizing:border-box;cursor:pointer;position:sticky;top:0;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;margin-bottom:6px;background:var(--gold);color:var(--bg);font-weight:600;font-size:15px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 aside .close:hover{background:#F0D38A;color:var(--bg)}aside .close:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #vig{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(ellipse 70% 65% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.85) 100%)}
-#pcur{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:normal}
 .top,nav,.hint{transition:opacity .8s 1s}
 body.pre .top,body.pre nav,body.pre .hint{opacity:0;pointer-events:none}
@@ -136,3 +133,10 @@ body.mob.in #mbar{display:flex}body.mob nav{display:none}body.nogl.mob nav{displ
 #plist b{display:block;font-family:var(--serif);font-size:21px;font-weight:600;color:var(--ink)}#plist small{color:var(--mute);font-size:12px;letter-spacing:1px}
 body.mob .hint{top:auto;bottom:84px}
 @media (prefers-reduced-motion:reduce){#curtain .folds{animation:none}#curtain{transition:opacity .4s}body.in #curtain{transform:none;opacity:0}}
+
+/* en-tête commun avec le site 2D (src/styles/commun.css) : nom + interrupteur 2D | 3D */
+.top .iz-nom{pointer-events:auto}
+.hbtns .iz-bascule{margin-right:4px}
+@media (max-width:560px){.top .hbtns .simplebtn{display:none}}
+/* petit téléphone : le nom reste sur une ligne à côté de l'interrupteur et des boutons */
+@media (max-width:420px){.top{gap:8px}.top .iz-nom b{white-space:nowrap;font-size:19px}.top .hbtns{gap:5px}.top .iz-bascule svg{display:none}}

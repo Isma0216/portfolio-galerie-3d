@@ -1,24 +1,23 @@
   :root{
-    /* palette de la galerie 3D : noir, or, ivoire, gris chaud */
-    --ink:#0B0A08;
-    --ink-2:#13110D;
-    --ink-3:#1C1915;
-    --paper:#EEE7D8;
-    --muted:#A39A8A;
-    --muted-2:#6E665A;
-    --line:rgba(238,231,216,.11);
+    /* couleurs et polices : tokens communs aux deux sites (src/styles/tokens.css, chargé par commun.css) */
+    --ink:var(--iz-noir);
+    --ink-2:var(--iz-noir-2);
+    --ink-3:var(--iz-noir-3);
+    --paper:var(--iz-ivoire);
+    --muted:var(--iz-gris);
+    --muted-2:var(--iz-gris-2);
+    --line:var(--iz-ligne-claire);
     --line-2:rgba(238,231,216,.05);
-    --gold:#D4AF5A;
-    --active:#D4AF5A;
-    /* nuances d'or par projet (au lieu du vert / rouge / bleu) */
+    --gold:var(--iz-or);
+    --active:var(--iz-or);
+    /* nuances d'or par projet */
     --imserada:#E2C275;
     --boxing:#C9963F;
-    --impact:#D4AF5A;
+    --impact:var(--iz-or);
 
-    /* polices de la galerie : Cormorant Garamond (titres) + Inter (texte et petits libellés) */
-    --font-display:"Cormorant Garamond Variable","Cormorant Garamond",Georgia,serif;
-    --font-body:"Inter Variable","Inter",system-ui,sans-serif;
-    --font-mono:"Inter Variable","Inter",system-ui,sans-serif;
+    --font-display:var(--iz-serif);
+    --font-body:var(--iz-sans);
+    --font-mono:var(--iz-sans);
 
     --pad-x:clamp(1.25rem,5vw,6rem);
     --maxw:1280px;
